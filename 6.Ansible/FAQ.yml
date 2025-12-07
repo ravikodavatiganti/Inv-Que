@@ -1,0 +1,327 @@
+0. How do you improve the performance of Ansible Playbooks?
+https://www.redhat.com/sysadmin/faster-ansible-playbook-execution
+- Increase the forks in the ansible.cfg file.
+- Disable fact gathering or enable caching of facts using Redis.
+- Identify slow tasks with callback plugins
+[defaults]
+callbacks_enabled = timer, profile_tasks, profile_roles
+- Disable host key checking in a dynamic environment
+- Use pipelining to reduce the number of SSH connections in ansible.cfg file.
+  pipelining = True
+- Use free execution strategies rather than linear which is default.
+- Use the async and poll options for long-running tasks.
+When a task executes, Ansible waits for it to complete before closing the connection to the managed node. This can become a bottleneck when you have tasks with longer execution times (such as disk backups, package installation, and so on) because it increases global execution time. If the following tasks do not depend on this long-running task, you can use the async mode with an appropriate poll interval to tell Ansible not to wait and proceed with the next tasks:
+​​​​---
+- name: Async Demo
+  hosts: nodes
+  tasks:    
+    - name: Initiate custom snapshot
+      shell:
+        "/opt/diskutils/snapshot.sh init"
+      async: 120 # Maximum allowed time in Seconds
+      poll: 05 # Polling Interval in Seconds
+    - name: Install Nginx
+      package:
+        name: nginx
+        state: present
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted
+- Configure SSH optimization
+  You can use ControlMaster and ControlPersist features in ansible.cfg (in the ssh_connection section) to mitigate this issue.
+  ControlMaster allows multiple simultaneous SSH sessions with a remote host to use a single network connection. This saves time on an SSH connection's initial processes because later SSH sessions use the first SSH connection for task execution.
+  ControlPersist indicates how long the SSH keeps an idle connection open in the background. For example, ControlPersist=60s keeps the connection idle for 60 seconds: 
+  [ssh_connection]
+  ssh_args = -o ControlMaster=auto -o ControlPersist=60s
+
+1. What is Ansible Architecture?
+Ansible Controller which pushes the configuration to the managed nodes using SSH protocol. Ansible also uses Python on the managed nodes to push the configuration.
+
+2. Advantages of Ansible when compared with other automation tools?
+The major advantage of Ansible is that it is agentless. It does not require any agent to be installed on the managed nodes. It uses SSH for pushing the configuration to the managed nodes. But there is a depedency on Python on the managed nodes.
+
+3. Where is ansible configuration file located?
+The default location of the ansible configuration file is /etc/ansible/ansible.cfg. We can also create a configuration file in the current directory where we are running the ansible commands.
+
+4. What is the Ansible Version you are using?
+ansible --version
+2.12.0
+
+5. I want to copy a file to 100 servers using Ansible. How can I do that? What are ansible forks?
+By default ansible make connections limited to 5 parallel connections. We can edit that in config file called as forks. Increase forks to 100 in ansible.cfg file. 
+
+We can also use the fork option in the ansible-playbook command to increase the number of parallel connections.
+
+ansible-playbook -i hosts playbook.yml --forks 100
+
+6. Write a Playbook to install Nginx?
+
+7. What are ansible facts and how to gather them?
+Ansible facts are the information gathered from the managed nodes. These facts are used in the playbooks to make decisions. We can also use these facts in the templates.
+ansible -i inventory.ini all -m setup
+
+8. What are the different modules you have used in Ansible?
+- setup
+- copy
+- file
+- fetch
+- service
+- package
+- command
+- shell
+- debug
+- template
+- lineinfile
+- user
+- group
+- cron
+- git
+- yum
+- apt
+
+9. What is the diff between Copy and Fetch module in Ansible?
+Copy module is used to copy files from the controller to the managed nodes. 
+Fetch module is used to copy files from the managed nodes to the controller.
+
+10. What is the difference between command and shell module in Ansible?
+Command module is used to run the commands which do not require shell environment.
+Env variables like PATH, HOME, ||, &&, >, < are not available in command module.
+
+Shell module is used to run the commands which require shell environment. If you want to use output redirection, pipes, or chaining commands, then you should use the shell module.
+
+11. What ar the verbosity levels in Ansible?
+- v
+- vv 
+- vvv 
+- vvvv #Connection Level Debugging
+- vvvvv #Transport Level Debugging
+
+ansible-playbook -i inventory.ini playbook.yml -vvvvv
+
+12. I have some sensitive data printed in the output. How can I hide that?
+We can use the no_log option in the task to hide the sensitive data in the output.
+no_log: true
+
+13. What is the presedece of Ansible variables?
+There are 24 diff precedence levels in Ansible. The highest precedence level is the extra vars. The lowest precedence level is the role defaults.
+- Extra vars #Highest Precedence
+
+ansible-playbook -i inventory.ini playbook.yml --extra-vars "package_name=nginx"
+
+14. I want to execute a command only on a specific OS and specific version. How can I do that?
+We can use the when condition in the task to execute the task only on a specific OS and version.
+when: ansible_distribution == 'Ubuntu' and ansible_distribution_version == '20.04'
+when: ansible_distribution == 'Ubuntu' and (ansible_distribution_version == '20.04' or ansible_distribution_version == '22.04' or ansible_distribution_version == '24.04')
+
+15. What is the difference between Ansible and Puppet?
+- Ansible is agentless. Puppet requires an agent to be installed on the managed nodes.
+Even puppet has agentless feature called as Bolt.
+
+17. How can I make ansible to go to the next task even if the current task fails?
+By default ansible stops the execution if the task fails. We can resolve it by using the ignore_errors option in the task.
+ignore_errors: true
+
+18. How can I run loop or iterate over a list in Ansible?
+We can use the with_items option in the task to iterate over a list.
+with_items:
+  - 80
+  - 443
+
+19. What are tags in Ansible? (or) How can I run only specific tasks in the playbook? (or) How can I skip specific tasks in the playbook?
+We can tags at play level and task level. We can use the --tags option in the ansible-playbook command to run only specific tasks.
+ansible-playbook -i inventory.ini playbook.yml --tags "install"
+ansible-playbook -i inventory.ini playbook.yml --list-tags
+
+20. How can I cache the facts in Ansible?
+We can use the cache plugin in the ansible.cfg file to cache the facts. By default, the facts are not cached. We can use json, yaml, memory, or redis as the cache plugin.
+[defaults]
+gathering = smart
+fact_caching_timeout = 86400
+fact_caching = redis
+fact_caching_prefix = ansible_b41_facts_
+fact_caching_connection = 192.168.1.55:6379:0 #Redis Server
+
+21. How can check syntax and run a playbook in dry-run mode?
+ansible-playbook -i inventory.ini playbook.yml --syntax-check #Check Syntax
+ansible-playbook -i inventory.ini playbook.yml --check #Dry Run Mode
+
+22. What are Jinja templates in Ansible?
+Jinja templates are used to generate dynamic content in the configuration files. We can use the Jinja2 templating engine in the Ansible playbooks. {{ }} is used to define the variables in the Jinja templates.
+
+23. What is Block, Rescue, and Always in Ansible?
+Block is used to group the tasks. Rescue is used to handle the errors in the block. Always is used to run the tasks always in the block.
+
+This is similar to try, catch, and finally in programming languages.
+
+24. How do you edit a specific line in a file using Ansible?
+We can use the lineinfile module in Ansible to edit a specific line in a file. We can use the regexp option to match the line and replace it with the new line.
+
+25. How to edit specifec lines in a file using Ansible?
+We can use the blockinfile module in Ansible to edit specific lines in a file. We can use the block option to define the block of lines to be added to the file.
+
+26. I have made some changes to a nginx/application config file. I want to Ansible to restrat the service when every there is change in the file. How can I do that?
+What are Handlers in Ansible and how to use then?
+
+  tasks:
+  - name: Copy the style files to destination folder.
+    copy: >
+       src=/root/ansiblecode/Playbooks/3.Jinja/style.css
+       dest=/var/www/html/style.css
+       owner=root
+       group=root
+       mode=0644
+    notify: Restart Nginx
+  - name: Copy the style files to destination folder.
+    copy: >
+       src=/root/ansiblecode/Playbooks/3.Jinja/style.css
+       dest=/var/www/html/style.css
+       owner=root
+       group=root
+       mode=0644
+    notify: Restart FastAPI
+
+  handlers:
+  - name: Restart Nginx
+    command: service nginx restart
+  - name: Restart FastAPI
+    command: service nginx restart
+  - name: Restart MySQL
+    throttle: 1
+    service:
+      name: mysql
+      state: restarted
+
+27. I want to execute a playbook on 10 hosts one by one?
+- name: Install Nginx On Webservers
+  hosts: localhost
+  serial: 1 or serial: "30%"
+
+28. I want to execute a playbook on 10 hosts as 1,3,5 hosts at a time?
+- name: Install Nginx On Webservers
+  hosts: localhost
+  serial:
+  - 1 or "10%"
+  - 3 or "30%"
+  - 5 or "50%"
+
+29. What are diff types of strategies in Ansible?
+root@ip-10-40-1-207:~# ansible-doc -t strategy -l
+ansible.builtin.debug       Executes tasks in interactive debug session
+ansible.builtin.free        Executes tasks without waiting for all hosts
+ansible.builtin.host_pinned Executes tasks on each host without interruption
+ansible.builtin.linear(DEFAULT)      Executes tasks in a linear fashion (One By One)
+
+
+10 Hosts
+3 tasks
+
+task 1 => Copy The Firmware Upgarde file.
+task 2 => Install the upgrade file.
+task 3 => Reboot The Server or Switch
+
+Using linear strategy
+task 1 => execute on all hosts - 60 Sec
+task 2 => execute on all hosts - 60 Sec
+task 3 => execute on all hosts - 60 sec
+
+Total time to complete on each host is 180 sec in Linear Strategy
+
+Using free strategy
+task 1 => execute on host1 in 5 seconds and go to task 2 with out waiting for others.
+task 2 => install firmware in 10 seconds and go to task 3 with out waiting for others.
+task 3 => Reboot the Serevr/Switch.
+
+Total time to complete on each host is 20 to 30  sec in Free Strategy
+- name: Install Nginx On Webservers
+  hosts: localhost
+  serial: 1 or serial: "30%"
+  strategy: free (or) default is linear
+
+30. Serial vs Throttle
+As per the docs serial attribute at the playbook level and/or throttle at the task level can control the parallelism of the playbook execution.
+set the serial to 10 in my playbook, without changing forks dont work.
+This is controlled by the ansible setting forks in the ansible.cfg file or using the environment variable DEFAULT_FORKS or --forks 100
+
+Sometimes there are some tasks we want to execute very limited on the destination server. Like running a CPU test or accessing Rate Limit API, if the serial is 10, then it will call the API for all the 10 nodes which API wont allow. To reduce that we can use Throttle.
+
+- name: Install Nginx On Webservers
+  hosts: localhost
+  serial: 10 
+  strategy: free
+  tasks:
+  - name: Call API wich has a limit of 10
+    shell: curl  https://jsonplaceholder.typicode.com/posts
+    throttle: 1
+
+31. I want to execute some commands/tasks before the main tasks starts and also execute some commands once the main tasks completes. How do it it?
+- pre-tasks
+- post-tasks
+
+32. What is Dyanamic Inventory in Ansible? (or) I have some servers which are part of AWS Autoscaling Group. I want Ansible to install some pckages on the servers which are deployed using AWS Autoscaling Group?
+
+A: Create a new folder and create a new ansible config file.
+   Enable Dynamic Inventory in the ansible cfg file as below.
+root@ip-10-40-1-207:~# cat /etc/ansible/ansible.cfg | grep -i enable_plugins
+enable_plugins=host_list, script, auto, yaml, ini, toml, aws_ec2
+
+nano /etc/ansible/aws_ec2.yaml
+---
+plugin: aws_ec2
+regions:
+  - us-east-1
+keyed_groups:
+  - key: tags
+	  prefix: tag
+  - prefix: instance_type
+	  key: instance_type
+  - key: placement.region
+   	prefix: aws_region
+
+ansible-inventory -i /etc/ansible/aws_ec2.yaml --graph
+ansible-playbook -i /opt/ansible/inventory/aws_ec2.yaml Playbooks/8.Dyanmic-Inventory/dynamic_nginx-jinja2.yml -vv
+
+ansible-playbook Playbooks/8.Dyanmic-Inventory/dynamic_mysql.yml -i aws_ec2.yaml -e "variable_host=tag_Env_production"
+
+33. What are callback plugins in Ansible?
+Callback plugins are used to control the output of the playbook. We can use the callback plugins to send the output to a file, email, or any other destination.
+[defaults]
+callbacks_enabled = timer, profile_tasks, profile_roles
+
+34. What is the difference between include and import in Ansible?
+- Include is used to include the tasks from another playbook. The tasks are included in the same context. Include is a dynamic operation. Which means include_tasks is including its tasks yaml when playbook execution happens. At the time of execution, pre-processed at task execution.
+
+- Import is used to import the tasks from another playbook. The tasks are imported in a separate context.Which means import_tasks is importing / including its tasks yaml when playbook execution happens. At the very beginning, pre-processed at playbook parsing.
+Hence, we can conclude that : IMPORT is a STATIC operation while INCLUDE is a DYNAMIC operation.
+https://learn.redhat.com/t5/RH294-Red-Hat-Linux-Automation/import-tasks-vs-include-tasks/td-p/34982
+
+35. Ansible nested playbooks?
+We can do that using include or import in Ansible.
+
+#Using Include
+- name: Install Nginx On Webservers
+  hosts: localhost
+  tasks:
+  - name: Include the playbook to install Nginx
+    include_playbook: nginx.yml
+
+#Using Import
+- name: Install Nginx On Webservers
+  hosts: localhost
+  tasks:
+  - name: Import the playbook to install Nginx
+    import_playbook: nginx.yml
+
+
+
+
+
+
+
+
+
+
+
+
+
+

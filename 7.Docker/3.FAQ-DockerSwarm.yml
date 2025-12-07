@@ -1,0 +1,100 @@
+1. What is diff between Docker and Docker Swarm?
+Docker Engine runs the containers.
+Docker Swarm is a container orchestration tool similar to Kubernetes.
+
+2. How do you create a Docker Swarm?
+A: docker swarm init #Create the cluster
+docker swarm join-token worker #Get the token to join the worker nodes
+docker swarm join-token manager #Get the token to join the manager nodes
+root@ip-10-40-1-39:~# docker info | grep -i swarm
+ Swarm: active
+
+3. How to check nodes in Docker Swarm?
+root@ip-10-40-1-39:~# docker node ls
+ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+dmb3t5vu94jq93oc17jektugr     ip-10-40-1-25    Ready     Active                          27.3.1
+feaa326n6k6byfjnvwlncaja9 *   ip-10-40-1-39    Ready     Active         Leader           27.3.1
+82j9zdq8fk82owfibkq7y0nxm     ip-10-40-1-191   Ready     Active         Reachable        27.3.1
+
+
+4. How to deploy applications on Docker Swarm?
+docker service create --name myapp1 -p 8080:80 --replicas 3 nginx:latest 
+root@ip-10-40-1-39:~# docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE          PORTS
+9wphgv4gefx9   myapp1    replicated   3/3        nginx:latest   *:8080->80/tcp
+l8rcfakut9ml   myapp2    replicated   3/3        nginx:latest   *:8081->80/tcp
+
+5. How to list containers in a Service?
+root@ip-10-40-1-39:~# docker service ps myapp1
+gkl2zj2ekzva   myapp1.1   nginx:latest   ip-10-40-1-25    Running         Running about a minute          
+f6o0xr0moq9a   myapp1.2   nginx:latest   ip-10-40-1-39    Running         Running about a minute
+7io5zsbz0fdu   myapp1.3   nginx:latest   ip-10-40-1-191   Running         Running 57 seconds 
+
+6. How do you scale up and scale down a service?
+docker service scale myapp1=5
+docker service scale myapp1=3
+
+7. How to work with secrets in Docker Swarm? This is similar to Kubernetes Secrets.
+echo "India@123456" | docker secret create admin_password -
+root@ip-10-40-1-39:~# docker secret ls
+ID                          NAME             DRIVER    CREATED         UPDATED
+tityu3lgodsczeycwqybn2uw8   admin_password             4 seconds ago   4 seconds ago
+
+8. What are Docker Configs? This is similar to Kubernetes ConfigMaps.
+echo "This is my config file" | docker config create myconfig -
+Docker Configs are used to store configuration files which are non-sensitive in nature.
+Like Nginx configuration files, Apache configuration files etc.
+
+9 How to deploy compose files in Docker Swarm?
+docker stack deploy -c Docker-Swarm-Stack.yml VOTING
+
+10. When do you use Docker Swarm instead of Kubernetes?
+Docker Swarm is used when you have a small cluster of nodes and you want to deploy applications quickly.
+
+11. Advantages of Docker Swarm?
+Docker Swarm is easy to setup and use.
+Docker Swarm is lightweight and easy to maintain.
+Docker Swarm is integrated with Docker Engine.
+
+13. Why most of the companies prefer Kubernetes over Docker Swarm?
+Kubernetes is more powerful and feature-rich compared to Docker Swarm.
+Features of Kubernetes which are not available in Docker Swarm:
+1. Not as much as tested as Kubernetes with large applications.
+2. Not possible to create CRD as like in Kubernetes.
+3. Lot of plugins are not supported. Ex Openshift.
+4. Didn’t came across Docker swarm with 1000 of nodes. Kubernetes does.
+5. Not many distributions are available like rke, k3s.
+6. Don’t support Liveness and readiness probes.
+7. Assigning secrets as environment variables is not supported.
+8. Services and containers are interconnected. K8S everything is decoupled.
+9. No option for Job and Cronjobs.
+10. No Statefullset in Docker Swarm.
+11. Container placement control is limited in Docker Swarm using node labels or custom labels.
+	In K8S we have taints, node selectors, node-affinity, pod-affinity.
+12. Kubernetes is an activity developed with the latest version of 1.28.
+13. Docker Swarm only works with Docker API dont supports other like containerd.
+14. Docker Swarm dont support namespaces to divide clusters between teams.
+15. Docker Swarm dont allow you to use the same port multiple times. Need ingress controller for achieving this.
+16. Different kinds of services like ClusterIP,  NodePort, LB are not allowed in Docker Swarm.
+17. Traffic Restriction between containers is not allowed in Docker Swarm in the same network. K8S we can utilize Network Policies.
+18. Less tech community support when compared to Kubernetes.
+19. Managed containers service like EKS, AKS, GKE Supports K8S only.
+20. No port-forwarding feature available.
+21. Dont have 3rd party tools like Lens.
+22. No PV and PVC and 3rd party storage integration.
+23. We cannot perform docker exec into a container from diff host. If you want to do it first we need to enable remote connections on the docker host.
+24. No POD and Sidecar concept in Docker Swarm.
+
+14. Where you use Docker and Kubernetes?
+A: All our developers use Docker locally to build and test their applications. Once applications are tested, they are deployed on Kubernetes.
+All Dev, QA, Staging, Production environments are on Kubernetes.
+DevOps/SRE uses docker to build images as part of CI/CD pipeline.
+
+15. How do you monitor Docker Swarm?
+A: cAdvisor is used to collect metrics from Docker nodes and containers and push them to Prometheus.
+
+16. How do you save data in Docker Swarm?
+A: Docker volumes are used to save data in Docker Swarm. Docker volumes are persistent storage.
+
+
+

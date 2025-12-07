@@ -1,0 +1,37 @@
+- name: Install Nginx On Webservers
+  hosts: localhost
+  vars:
+    package_name: nginx
+    ports:
+      - 80
+      - 443
+  gather_facts: yes #Runs the setup module to gather facts
+  become: yes #Run the tasks as privileged user
+  become_user: root
+  become_method: sudo
+  tags: nginx
+  tasks:
+  - name: Perform apt update
+    command: apt-get update
+    no_log: true
+    when: ansible_distribution == 'Ubuntu' and ansible_distribution_version == '20.04'
+    tags: nginx-task
+  - name: Perform apt update
+    command: apt-get update
+    no_log: true
+    when: ansible_distribution == 'Ubuntu' and (ansible_distribution_version == '20.04' or ansible_distribution_version == '22.04' or ansible_distribution_version == '24.04')
+    ignore_errors: true
+- name: Install Multiple packages
+  package:
+    name: "{{ item }}"
+    state: present
+  with_items:
+    - "{{ package_name }}"
+    - vim
+    - curl
+    - wget
+
+
+
+- name: Install Apache on AppServers
+  hosts: appserver01:appserver02:appserver03

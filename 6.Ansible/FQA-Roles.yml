@@ -1,0 +1,42 @@
+1. Roles are similar to Modules in Terraform.
+2. Roles helps us to reduce the playbook a lot.
+3. How to use role in a Playbook?
+- name: Install Nginx On Webservers
+  hosts: localhost
+  roles:
+  - tools
+  - nginx
+  - mysql
+  - demorole
+
+4. Can you explain the folder structure of a Role?
+ansible-galaxy role init demorole --offline
+root@ip-10-40-1-207:~# ll demorole/
+total 44
+drwxr-xr-x 10 root root 4096 Oct 10 03:24 ./
+drwx------  8 root root 4096 Oct 10 03:24 ../
+-rw-r--r--  1 root root 1328 Oct 10 03:24 README.md
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 defaults/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 files/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 handlers/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 meta/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 tasks/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 templates/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 tests/
+drwxr-xr-x  2 root root 4096 Oct 10 03:24 vars/
+
+ansible-galaxy role init demorole --offline --init-path /etc/ansible/roles/
+
+3. Download and Install Role From Ansible Galaxy?
+ansible-galaxy role install geerlingguy.mysql
+ansible-galaxy role install mavrick202.ansible_role_with_jinja_vars
+
+4. Pass custom vars to ansible playbook?
+ansible-playbook -i invefile playbook.yml --extra-vars "port=8080" or -E "port=8080"
+
+Ansible Roles vs Collection
+1. Roles are a collection of playbooks and other files that are relevant to a certain task.
+2. Collections are a distribution format for Ansible content that can include playbooks, roles, modules, and plugins.
+
+Installing collection: ansible-galaxy collection install community.mysql
+

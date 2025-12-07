@@ -1,0 +1,170 @@
+1. Explain Docker Architecture.
+- Docker Client: It is the command line tool that allows the user to interact with the Docker daemon.
+- Docker Daemon: It is the background service that manages the Docker objects such as images, containers, networks, and volumes.
+- Registry: It is a service that stores Docker images. Docker Hub is a public registry that anyone can use, and Docker is configured to look for images on Docker Hub by default. Other public registries include Amazon ECR, Azure ACR and Google Container Registry.
+
+2. What is difference Virtual Machine and Docker Container?
+- Each virtual machine has its own OS and Kernel which needs more memory and storage space.
+- Docker container shares the host OS and Kernel which makes it lightweight and faster.
+
+3. What are the Linux Features that are nessesary for a container?
+- Namespaces: It is used to isolate the containers from one another.
+- Control Groups: It is used to limit and monitor the resource usage of the containers.
+The word "container" doesn’t mean anything super precise. Basically there are a few new Linux kernel features ("namespaces" and "cgroups") that let you isolate processes from each other. When you use those features, you call it “containers”.
+
+4. What is the difference between Docker Image and Docker Container?
+- Docker Image is a template that contains the application and all its dependencies.
+- Docker Container is a running instance of a Docker Image.
+
+5. Can we delete image when container is running?
+- No, we can't delete an image when a container is running. First, we need to stop the container and then delete the image.
+
+6. How to install Docker Latest Version on Linux?
+curl https://get.docker.com/ | sudo bash
+
+7. What is difference between Docker and Docker Swarm?
+- Docker is a Container Runtime to run containers. It has Docker Client and Docker Daemon/Engine.
+- Docker Swarm is a Container Orchestrator Platform to manage multiple containers similar to Kubernetes. It container Master and Worker nodes. Its helps to manage multiple docker hosts as a cluster.
+
+8. What are the diffrent types of Docker Networks?
+We can use the docker host in two ways:
+- Standalone Docker Host: It is a single docker host that runs the containers.
+- Docker Swarm: A Cluster with Multiple Docker Hosts.
+
+For Standalone Docker Host, we can use the following network types:
+docker network ls
+- Bridge: It is the default network type when you create a container. It is used to connect the container to the host machine. docker0 is the default bridge network. Docker0 dont provide name resolution. You need to create user defined bridge network to provide name resolution.
+
+docker network create --driver bridge alpha1 #user defined bridge network
+
+- Host: It is used to connect the container to the host network. It doesn't provide any isolation.
+
+- None: It is used to disable the network connection for the container. It will not assgin any IP address to the container.
+
+For a Docker Swarm, we can use the following network types:
+Along with Bridge, Host, and None, we can use the following network types:
+- Overlay: It is used to connect the containers across multiple docker hosts. It provides the network isolation.
+- docker_gwbridge: The docker_gwbridge is a bridge network that connects the overlay networks (including the ingress network) to an individual Docker daemon's physical network
+
+9. Gibe/Type the command to create a Docker Container?
+A: docker run --rm -d --name app1 --publish 8080:80 \
+-e APPNAME=app1 -e APPENV=dev -v /app1:/var/www/html \
+nginx:latest
+
+10. How to I list all the containers in Docker which are also stopped and delete them?
+A: docker ps -a && docker rm container1 container2
+
+11. Can I delete a image without stopping the container?
+A: No, we can't delete an image without stopping the container.
+
+12. Can I delete all the containers at once which are running without stopping them?
+A: docker rm $(docker ps -aq) -f
+
+13. How to check the logs of a container?
+docker logs container1 #To check stdout logs of the container.
+docker logs -f container1 #To check the logs in real time. -f means follow.
+
+14. How do you go inside a container?
+A: docker exec -it container1 /bin/bash
+
+15. How to check the IP address of a container?
+A: docker inspect container1 | grep IPAddress
+
+16. What is the lifecycle of a Docker Container?
+- Create: docker run
+- Start: docker start
+- Stop: docker stop
+- Delete: docker rm
+- Pause: docker pause
+
+17. Docker Stop vs Docker Pause?
+docker stop: When you wish to clear up memory or delete all of the processes' -cached- data. Simply put, you no longer care about the processes in the container and are comfortable with killing them. It will also delete the data in the container unless you saved in data in docker volumes pr bind mounts.
+
+docker pause: When you only want to suspend the processes in the container; you do not want them to lose data or state.
+
+18. How to delete all unused images and networks and remove all stopped containers and also cache?
+root@ip-10-40-1-39:~# docker system prune
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all dangling images
+  - unused build cache
+
+root@ip-10-40-1-39:~# docker system prune -a
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all images without at least one container associated to them
+  - all build cache
+
+19. What are dangling images?
+Dangling images are the images that are not tagged and not used by any container. They are created when you build a new image with the same tag as an existing image. The old image will be untagged and becomes a dangling image. You can delete the dangling images using the following command: docker image prune or docker system prune -a.
+
+20. Who is managing networking in Docker on linux? Image I have created a container with out publishing the port. How can I access the container? or How can I publish the port once the container is created?
+
+A: IPTables is managing the networking in Docker on Linux. IPTables provides DNAT, SNAT, and MASQUERADE rules to manage the networking in Docker. We can edit IPTables rules to access the container.
+
+21. List some IPTables rules that are created by Docker?
+A: The following are some of the IPTables rules that are created by Docker:
+- DOCKER-USER: It is used to manage the user-defined chains.
+iptables -S
+- DOCKER-POSTROUTING: It is used to manage the POSTROUTING chain.
+iptables -t nat -S
+- DOCKER-PREROUTING: It is used to manage the PREROUTING chain.
+root@ip-10-40-1-39:~# iptables -t nat -S | grep -i DNAT
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8001 -j DNAT --to-destination 172.17.0.2:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8002 -j DNAT --to-destination 172.17.0.3:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8003 -j DNAT --to-destination 172.17.0.4:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8004 -j DNAT --to-destination 172.17.0.5:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8005 -j DNAT --to-destination 172.17.0.6:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8006 -j DNAT --to-destination 172.17.0.7:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8007 -j DNAT --to-destination 172.17.0.8:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8008 -j DNAT --to-destination 172.17.0.9:80
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8009 -j DNAT --to-destination 172.17.0.10:80
+
+22. How can I start multiple containers with a single command (or) What is Docker Compose (or) How Docker helps developers to bulld their local environment?
+A: We can use Docker Compose to start multiple containers with a single command. Docker Compose is a tool that allows you to define and run multi-container Docker applications. It uses a YAML file to configure the application's services, networks, and volumes. You can use the docker-compose up command to start the application. Docker Compose helps developers build their local environment by defining the application's services, networks, and volumes in a single file.
+docker-compose.yml 
+docker-compose up -d
+docker-compose down
+
+Compose helps to create dependencies between containers, manage the network, and volumes. It helps to start multiple containers with a single command.
+https://github.com/docker/awesome-compose
+https://github.com/docker/awesome-compose/blob/master/react-express-mongodb/compose.yaml
+
+23. How do you save the data in a container or How do you persist the data in a container or What ware different ways to persist the data in a container or Docker volumes vs Bind mounts?
+
+A: There are different ways to persist the data in a container:
+Docker Volumes: Docker volumes are used to persist the data in a container. They are managed by Docker and stored outside the container's filesystem. You can create a volume using the docker volume create command and mount it to the container using the -v flag. Volumes are the preferred way to persist data in a container.
+docker volume create mongo_data
+docker run --rm -d --name mongodb -v mongo_data:/data/db mongo:4.2.0
+
+Bind Mounts: Bind mounts are used to persist the data in a container. They are stored on the host machine and mounted to the container. You can create a bind mount using the -v flag with the host directory and container directory. Bind mounts are useful for development and debugging. Bindmounts are used by Monitoring or Logging tools to mount Docker socket to the container. cAdvisor, Prometheus are good examples.
+cAdvisor: docker run -d --name=cadvisor -p 8080:8080 -v /:/rootfs:ro -v /var/run:/var/run:rw -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro google/cadvisor:latest
+
+24. How to check Docker Swarm Mode status?
+docker info | grep -i swarm
+
+25. How do you enable Docker Swarm Mode?
+A: docker swarm init
+To add worker nodes to the swarm, you can use the join-token command:
+docker swarm join-token worker && docker swarm join --token <token> on worker node
+To add manager nodes to the swarm, you can use the join-token command:
+docker swarm join-token manager && docker swarm join --token <token> on manager node
+
+26. How to save a running container to tar file?
+A: docker export app9 > app9.tar
+
+27. Import tar file as a iamge?
+docker import - app200 < app9.tar && docker images
+
+28. How can you convert running container to an image?
+A: docker commit container1 image1
+
+29. Convert existing image to tar file?
+A: docker save nginx:latest -o nginx_demo.tar
+
+30. How to load tar file as an image?
+A: docker load < nginx_demo.tar
+
+

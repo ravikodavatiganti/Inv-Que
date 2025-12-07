@@ -1,0 +1,59 @@
+1. How do you deal with Passwords/AccessKeys/Sesitive Information in Ansible.
+- Using Ansible Vault.
+  1. We can create encrypted strings.
+  2. We can create encrypted files.
+
+root@ip-10-40-1-207:~# ansible-vault encrypt_string 'India@123456' --name 'user_password'
+New Vault password:
+Confirm New Vault password:
+Encryption successful
+user_password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          37313931323130353434363737633466663062613662633564643862396465656338303063633733
+          3534396435663362633431323233313834363830636637390a316566316335323334613761616366
+          37623466613131316330313638303062333863356535343364626236653833383966663037396537
+          6434383037326666660a316166356232346439623761653866646533656439303135613335643638
+          3866
+
+---
+  - name: Run AWS Cli Commands On All Servers
+    hosts: pvt
+    gather_facts: yes
+    become: yes
+    become_user: root
+    #serial: 3
+    vars:
+      user_password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          33363437323039313130643931383863366434353764336165396335363462386365646561336364
+          3131626337646138323463343865663732333737336564620a363161663331303238393737376363
+          39303836316336653865653966356631303465633266623863306531386432303334393862316438
+          3662373464343731370a623837613131393630643362616163646562346266666666316433393036
+          3164
+    tasks:
+    - name: Creating admin "{{item}}"
+      user:
+        name: "{{item}}"
+        state: present
+        comment: Admin User "{{item}}"
+        groups: root
+        shell: /bin/bash
+        group: sudo
+        password: "{{ '%s' | format(user_password) | regex_replace('\n', '') | password_hash('sha512') }}"
+        password_expire_min: 1
+
+2. How to create a encrypted file.
+A: ansible-vault create aws_creds
+# The above will create file with name awscreds and encrypt it.
+
+3. How do you decrypt a file during Playbook execution?
+ansible-playbook -i invefile playbook.yml --ask-pass --ask-become-pass or -k
+Other way is to update ansible config file with the filename where the password is saved.
+vault_password_file=/etc/ansible/password_file.txt
+become_password_file=/etc/ansible/become_password_file.txt
+
+4. How do encrypt existing file in Ansible?
+Assuming that you updated valult_pasword_file, following will encrypt and decrypt.
+ansible-vault encrypt aws_creds_new
+ansible-vault decrypt aws_creds_new
+ 

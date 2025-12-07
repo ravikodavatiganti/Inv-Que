@@ -1,0 +1,130 @@
+1. Have your written any Dockerfile? - Yes and its part of the job to write multiple Docklerfile for different services.
+
+Frontend - Html,Css,Js,React,Angular,Vue
+Backend - Java,Node,Python,Go
+
+2. What are well known Dockerfile Instructions?
+- FROM - Base image
+- LABEL - Metadata with additional information EMAIL, VERSION, DESCRIPTION
+- RUN - Execute any command in a new layer on top of the current image and commit the results. apt update, apt install, useradd, mkdir, wget, curl, git clone.
+- COPY - Copy files from host to container
+- ADD - Copy files from host to container, also supports URL
+- EXPOSE - Expose port
+- ENV - Set environment variable
+- ARG - Define build time variable
+
+3. What is the diffrence between COPY and ADD in Dockerfile?
+At the high level both works the same way, but ADD has some additional features like URL support, auto extraction of tar files, remote URL support. Means ADD can download files from internet and extract them in the container.
+
+4. Do I need to use ADD or COPY in Dockerfile?
+- Its recommended to use COPY instead of ADD, because ADD has some additional features which can cause security issues. If you are not using those features then its better to use COPY.
+
+5. How EXPOSE works in Dockerfile (or) EXPOSE 80 8080 8000, what does it mean?
+- Image Creator: Who builds the image.
+- Image User: Who uses the image. How do Image user know which port to the application is working on the container? This can be resolved by using EXPOSE instruction in Dockerfile. This instruction is used to inform the image user that the container listens on the specified network ports at runtime. You can specify multiple ports in a single EXPOSE instruction.
+
+EXPOSE 80 8080 8000, it doesnt mean that the container will listen on all these ports.It just informs the image user that the container listens on these ports. The image user can use -p or --publish flag to map the container port to host port. 
+
+6. What is the difference between CMD and ENTRYPOINT in Dockerfile?
+At high level both are used to start the application in the container when the container starts. If we want to alter the arguments to the application then we can use CMD. 
+If we want to use the same arguments everytime or dont want to alter args we can use ENTRYPOINT.
+
+7. Can we use CMD and ENTRYPOINT together in Dockerfile?
+Yes, we can use both CMD and ENTRYPOINT together in Dockerfile. CMD will be used to provide default arguments to the ENTRYPOINT. CMD can be overridden by providing arguments to ENTRYPOINT.
+ENTRYPOINT ["uvicorn", "main:app", "--host", "0.0.0.0"]
+CMD ["--port", "80"] # Default port is 80 which can be overridden by providing port number given docker run command below.
+docker run -d -p 80:80 myimage --port 8080
+
+8. I want to use multiple CMD in Dockerfile, is it possible (or) How to use multiple CMD in Dockerfile (or) What happens if I use multiple CMD in Dockerfile?
+- If you use multiple CMD in Dockerfile, then only the last CMD will be executed.
+
+CMD ["service nginx start && tail /var/log/nginx/access.log && curl localhost:80"]
+
+9. What is the difference between ENV and ARG in Dockerfile?
+- ENV is used to set environment variables in the container. These variables can be accessed by the application running inside the container. This default value can be in Dockerfile and can be overridden by providing the value in docker run command using
+-e or --env flag. Example: -e APP_PORT=8080. Used during docker run.
+
+- ARG is used to set build time variables in the Dockerfile. These variables are accessible only during the build time and not available during runtime. These variables can be overridden by providing the value in docker build command using --build-arg flag.
+Used only during docker build.
+Example: --build-arg APP_PORT=8080
+docker build -t myimage --build-arg APP_PORT=8080 .
+
+10. What are security best practices for writing Dockerfile?
+- Use official images from Dockerhub.
+- Use minimal base images like alpine, debian-slim, ubuntu-minimal, python:3.8-alpine.
+- Dont include sensitive information in the Dockerfile like passwords, keys, tokens.
+- Dont use root user in the container, use non-root user with USER instruction.
+  RUN useradd -m appuser && chown -R appuser /app
+  USER appuser
+- Scan the image for vulnerabilities using tools like Clair, Trivy, Anchore.
+- Use distroless images which are more secure. Distroless images are minimal images with only the necessary libraries and binaries to run the application and no package manager, shell, etc.
+
+11. How to reduce the image size in Dockerfile (or) I have a application which is taking 1GB size, how to reduce the size of the image (or) I have a image with multiple stages like scanning, linting, building, testing, how to reduce the size of the image and speed up the build process?
+
+A: Use multi-stage builds in Dockerfile to reduce the size of the image and speed up the build process. Multi-stage builds allow you to use multiple FROM statements in a single Dockerfile. Each FROM instruction can use a different base image, and each of them begins a new stage of the build. You can selectively copy artifacts from one stage to another, leaving behind everything you don’t want in the final image.
+
+Multi-Stage dockrfile also allows to run stages parallelly which speeds up the build process like linting, scanning, testing, building.
+
+12. Can I use mutiple FROM in Dockerfile?
+No, you cannot use multiple FROM in Dockerfile. You can use only one FROM in Dockerfile. If you want to use multiple base images then you can use multi-stage builds.
+
+13. Can I use multiple Dockerfile in a single directory?
+Yes, you can use multiple Dockerfile in a single directory. By default, docker build command looks for a file named Dockerfile in the build context. You can specify a different file using -f or --file flag.
+Dockefile.Dev
+Dockerfile.Prod
+docker build -f Dockerfile.Dev -t myimage:dev .
+
+14. What do you mean by . (dot) in Docker build command?
+- . (dot) in Docker build command represents the build context. The build context is the set of files located in the specified PATH or URL. The build context contains the Dockerfile and any other files required to build the image. The build context is sent to the Docker daemon when building the image. 
+
+15. What is build context in Dockerfile?
+- Build context is the set of files located in the specified PATH or URL. The build context contains the Dockerfile and any other files required to build the image. The build context is sent to the Docker daemon when building the image. The build context is the current working directory where the Dockerfile is located. 
+
+16. What is the difference between Docker image and Docker container?
+Docker Container is an instance of a Docker Image and Docekr Image cannot be deleted if a container is running on it.
+
+17. Whata are dangling images in Docker?
+Dangling images are the images that have no tag associated with them. These images are created when you build a new version of an image and tag it with the same tag as the previous version. The previous version of the image becomes a dangling image because it no longer has a tag associated with it. Dangling images can be removed using docker image prune command.
+
+docker images -f dangling=true
+docker system prune --all
+
+18. What are layers in Docker image?
+Docker images are made up of multiple layers. Each layer represents a filesystem change. When you build an image, each instruction in the Dockerfile adds a new layer to the image. Layers are read-only and are shared between images. When you run a container from an image, a read-write layer is added on top of the image layers. This read-write layer is used to store the changes made to the container filesystem.
+
+docker history myimage
+Instructions like RUN, ADD, COPY will create a new layer in the image.
+
+19. Which instruction in Dockerfile creates a new layer in the image?
+Instructions like RUN, ADD, COPY will create a new layer which will impact the image size. 
+
+20. I have multile RUN instructions in Dockerfile, is it good practice?
+No, it is not a good practice to have multiple RUN instructions in Dockerfile. Each RUN instruction creates a new layer in the image, which increases the size of the image.
+Wrong Way:
+RUN apt update
+RUN apt install -y python3
+RUN apt install -y python3-pip
+
+Correct Way:
+RUN apt update && apt install -y python3 python3-pip
+
+21. Where do you save your images?
+It depends on project requirements, but generally, we save the images in Private Container Registy. For AWS Projects, we can use ECR, for GCP projects we can use GCR, for Azure projects we can use ACR. For open source projects, we can use Dockerhub.
+For some projects we have used quay.io.
+
+22. Do you have experience with Private Registry in On-Premise?
+Yes, we have. We have used Nexus Repository Manager as a private registry in on-premise. Nexus Repository Manager is a repository manager that allows you to store and manage your binary artifacts. It supports Docker images, Maven, npm, NuGet, PyPI, RubyGems, etc. You can use Nexus Repository Manager as a private Docker registry to store your Docker images. JFrog Artifactory is another popular repository manager that can be used as a private Docker registry.
+
+23. What is the difference between Dockerhub and Docker Registry?
+Dockerhub is a public registry where you can find Docker images shared by the community. You can also store your Docker images on Dockerhub. Docker Registry is an open-source registry server that stores and manages Docker images. You can run your own Docker Registry server to store your Docker images privately. Dockerhub is a public registry, while Docker Registry can be used as a private registry.
+
+24. How do you pass secrets to Docker Image?
+- Its not recommended to pass secrets to Docker Image. You can use Docker Secrets, Docker Configs, Docker Volumes, Environment Variables, Docker Compose Secrets, Kubernetes Secrets, Vault, AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, Hashicorp Vault, etc.
+
+Eg: We want to pass AWS Access Key and Secret Key to the Docker container.
+docker run -e AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE -e AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY myimage
+
+For Docekr Images, use build args to pass secrets to the Dockerfile.
+--build-arg AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE --build-arg AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+

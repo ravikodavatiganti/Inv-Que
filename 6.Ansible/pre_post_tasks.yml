@@ -1,0 +1,25 @@
+---
+- hosts: webservers
+  pre_tasks:
+    - name: Disable web server in load balancer
+      community.general.haproxy:
+        state: disabled
+        host: '{{ inventory_hostname_short }}'
+        fail_on_not_found: yes
+      delegate_to: loadbalancer.example.com
+    - name: Backup Database to remote.
+    - name: Stop the application service.
+  roles:
+    - full_patches
+  tasks:
+  - name: Install application.
+  - name: Start Application.
+  post_tasks:
+    - name: Enable web server in load balancer
+      community.general.haproxy:
+        state: enabled
+        host: '{{ inventory_hostname_short }}'
+        fail_on_not_found: yes
+      delegate_to: loadbalancer.example.com
+    - name: Validate Application Rechability.
+    - name: Send Slack Message to Channel that update is completed.
