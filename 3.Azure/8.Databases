@@ -1,0 +1,55 @@
+SQL
+- Azure SQL -> Failover groups, EP, Managed SQL
+- Azure MySQL and PostgreSQL
+
+How do you secure your azure SQL Database?
+- Azure SQL Database firewall: You can configure firewall rules at the server level to control access to both the Azure SQL Database server and the databases within the server. You can configure the firewall rules to allow connections from specific IP addresses or ranges of IP addresses. You can also configure the firewall rules to allow connections from all Azure services. You can configure the firewall rules using the Azure portal, PowerShell, or the Azure CLI.
+
+- Private Endpoints: Private endpoints enable you to access Azure SQL Database over a private IP address within your virtual network. Private endpoints are secure and scalable, and they provide a simple way to secure your Azure SQL Database server. You can use private endpoints to connect to Azure SQL Database from your virtual network without the need for a public IP address. You can also use private endpoints to connect to Azure SQL Database from on-premises networks using Azure ExpressRoute or VPN Gateway.
+
+- Azure Active Directory authentication.
+
+
+Elastic Pool:
+Elastic pools provide a simple and cost effective solution for managing the performance of multiple databases within a fixed budget. An elastic pool provides compute (eDTUs) and storage resources that are shared between all the databases it contains. Databases within a pool only use the resources they need, when they need them, within configurable limits. The price of a pool is based only on the amount of resources configured and is independent of the number of databases it contains.
+
+How to achive high availability in Azure SQL Database?
+Failover groups:
+- Failover groups enable you to manage the replication and failover of a group of databases on a SQL Database server. A failover group is a container for a primary database and one or more secondary databases. The primary and secondary databases are contained in separate SQL Database servers in the same region. 
+Application settings remains same during failover.
+
+Database replication: Old school way of doing it. You can create a secondary database in the same region or in a different region. You can also create a read-only secondary database. Appliction settings need to be changed during failover.
+
+
+What is diffrence between Azure SQL Database and Azure SQL Managed Instance?
+https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison?view=azuresql
+Following are supported only in Managed Instance:
+- SQL Server Agent
+- Linked servers
+- Distributed transactions
+- Windows authentication
+
+How do you backup and restore Azure SQL Database?
+- Automated backups: Azure SQL Database automatically creates backups of your databases and stores them in Azure Blob Storage. You can configure the retention period for the backups and restore a database to any point in time within the retention period. You can also create manual backups of your databases using the Azure portal, PowerShell, or the Azure CLI.
+
+- Recovery Services vault: You can use Azure Backup to create backups of your databases and store them in a Recovery Services vault. You can configure the retention period for the backups and restore a database to any point in time within the retention period. You can also create manual backups of your databases using the Azure portal, PowerShell, or the Azure CLI.
+
+
+Azure Unstructured Databases:
+- Azure Cosmos DB -> MongoDB, Cassandra, Gremlin, Table, SQL API.
+  Highly scalable, globally distributed, multi-model database service.
+  Supports multiple data models, including document, key-value, graph, and column-family data models.
+  Suports wirtes and reads from any region.
+  Supports multiple consistency levels.
+  MongoDB data is saved in BSON format called as Document.
+  Example of document: { "name": "John", "age": 30 }
+
+- Azure Table Storage - Key value pair storage. Supports NoSQL data with out schema.
+  Example of table storage: PartitionKey, RowKey, Timestamp, and properties.
+  PartitionKey: A property that is used to partition the table into groups of entities.
+  RowKey: A property that is used to uniquely identify an entity within a partition.
+  Timestamp: A property that is used to track the last time an entity was modified.
+  Properties: A collection of key-value pairs that represent the data stored in the entity.
+
+
+

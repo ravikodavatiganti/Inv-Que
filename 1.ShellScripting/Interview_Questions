@@ -1,0 +1,125 @@
+1. Check nginx service is running and restart the service if its not running.
+2. Parse a JSON file to extract required output with pokemon.
+3. 
+4. Schedule a cron every 30 seconds.
+5. How to pass limited and unlimited arguments to script?
+6. ls && df -h, ls || df -h, ls & df -h, ls & df -h
+
+7. Find file sizes between 20 to 50MB and also delete them.
+8. Find the files which are modified before 2 days?
+du -h *.zip
+find / -size +14M  -size -27M
+find / -name '*.zip' -size +14M  -size -27M 2> /dev/null
+find / -name '*.zip' -size +14M  -size -27M 2> /dev/null -exec du -h {} \;
+find / -name '*.zip' -size +14M  -size -27M 2> /dev/null -exec du -h {} \;
+
+Using find and xargs:
+find /tmp/ -mtime +5 -delete
+find /path/to/dir -mtime +5 | xargs /bin/rm --force
+
+8. I am trying to save the and its not allowing me to save but I have enough space.
+An inode or index node is like an index card to a file or directory on your disk. 
+All ext3/ext4 disks (like those used by your Linode) have a fixed number of inodes 
+that were created at the time your disk was created. 
+The number of inodes cannot be increased without reformatting your disk.
+
+To increase , create a new drive and file system with more inodes and copy the data over.
+
+ZFS does not use a fixed or variable number of inodes, 
+but rather a dynamic object model, where each file is 
+represented by an object that contains its attributes and data.
+
+9. what is a Fork Bomb?
+A fork bomb is a denial-of-service attack wherein a process continually replicates 
+itself to deplete available system resources, slowing down or crashing the system due to resource starvation.
+
+:(){ :|: & };:
+
+Ulimits in Linux:
+ulimit -a
+ulimit -Hn #Hard limit
+ulimit -Sn #Soft limit
+ulimit -u 1000 #Set the limit
+/etc/security/limits.conf
+
+10. Find utiliation of you env -> top and htop.
+df -h, free -h
+load average: 0.34, 0.48, 0.36
+uptime => 14:52:07 up  1:02,  1 user,  load average: 0.34, 0.48, 0.36
+
+%Cpu(s): 11.6 us,  5.1 sy,  0.0 ni, 72.1 id,  1.0 wa,  0.0 hi,  0.2 si, 10.1 st
+    us is the percent of time spent running user processes.
+    sy is the percent of time spent running the kernel.
+    ni is the percent of time spent running processes with manually configured nice values.
+    id is the percent of time idle (if low, CPU may be overworked).
+    wa is the percent of wait time (if high, CPU is waiting for I/O access).
+    hi is the percent of time managing hardware interrupts.
+    si is the percent of time managing software interrupts.
+    st is the percent of virtual CPU time waiting for access to physical CPU.
+
+Class 3 of Shell Scripting:
+11. The Linux System calls under this are 
+fork() - creating a duplicates from the original process and executing duplicates
+ exit() - exits the process
+ exec() - execute the process
+ 
+1. PID stands for Process ID, Which means Identification Number for currently running process in Memory. 
+2. PPID stands for Parent Process ID, Which means Parent Process is the responsible for creating the current process(Child Process).
+
+
+An orphan process is formed when its parent dies while the process continues to execute, 
+while a zombie process is a process that has terminated but its entry is there in the system.
+If you run ps -ef | grep defunct, you will see the zombie processes.
+https://www.geeksforgeeks.org/zombie-processes-prevention/
+
+12. Soft and Hard Links
+
+
+13. What is a Sticky Bit?
+The sticky bit is a permission bit that protects the files within a directory.
+If the sticky bit is set on a directory, only the owner can rename or delete the files within that directory.
+Without the sticky bit, any user with write and execute permissions for the directory can rename or delete files within that directory.
+Only the owner (and root) of a file can remove the file within that directory.
+ls -ld /tmp #TMP has sticky bit set. Only owner and root can delete the files.
+mkdir /alldata && chmod +t /alldata
+
+13. crontab, nano /etc/cron.deny, nano /etc/cron.deny
+Changing crontab -e from NANO to VIM editor by adding export EDITOR=vim in .bashrc file.
+14. How to use crontab and schedule for every 30 secdonds?
+*/10 * * * * #Every 10 minutes
+* * * * * date>> /tmp/date.log
+* * * * * sleep 30; date>> /tmp/date.log 
+
+14. Using RegEx in Shell Scripting.
+=~ is the operator used to match the string to the regular expression.
+if [[ $string =~ $regex ]]; then
+    echo "Match"
+fi
+#if [[ $USER =~ ^[a-zA-Z]+$ ]]; then
+if [[ $USER =~ ^[a-z]+$ ]];
+if [[ $USER =~ ^[0-9]+$ ]];
+grep -E '^[0-9]+$' #To match only numbers
+
+12. $*, $@, $?, $#, $!, $$
+
+13. lsof with awk and grep
+who with authlog 
+
+vmstat -s -S M => memory Utils
+
+iostat => disk utils
+
+If application perf is not well:
+1. Check if its front end or backend. FE can be issue with 
+   WAF, CDN, Enough bandwidth with Load Balancer. CPU, MEMORY
+2. Backend Service -> CPU and MEMORY, MemoryLeak, Check network stats, java apps heapdump.
+
+3. Database -> iostats , vmstats, iftop for network
+
+vmstat, iostat, netcat, wc, tcpdump, strace, dstat, sar, nmap, iftop, iptraf, iperf, mtr, dig, nslookup, host, whois, ping, traceroute, telnet, curl, scp, rsync, grep -o "demo" <<<"$a"
+https://rlworkman.net/howtos/rute/node23.html
+https://rlworkman.net/howtos/rute/node12.html#page:commonsignals
+
+13. Create a script to find the string is palindrome?
+
+

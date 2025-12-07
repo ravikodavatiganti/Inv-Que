@@ -1,0 +1,32 @@
+1. Azure AppServics belong to Platform as a Service(PaaS) category.
+2. AppService supports multiple languages like .NET, .NET Core, Java, Ruby, Node.js, PHP, or Python.
+
+3. What are slots in AppServices?
+   Slots are different environments for the same app. 
+   For example, you can have a production slot and a staging slot for the same app.
+   You can swap the slots to deploy a new version of the app to production.
+   Each Slot will behave like a separate app service.
+
+4. AppService supports Custom Domains, SSL Certificates, and Custom SSL Certificates.
+   From Keyvault, you can import SSL Certificates to AppService.
+   Directly uplaod pfx file.
+   What kind of SSL certs are supported in AppSvc? => PFX files.
+   PFX stands for Personal Information Exchange. We used this in Appgw and Frontdoor.
+
+5. How do you disable Public Access to AppService?
+   How can allow access my AppService only from my VNET or Internally?
+
+   You can disable public access to AppService by enabling VNET Integration. To enable communication from specific VNets, we need to create Private Endpoints along with Private DNS Zones.
+
+   Virtual network integration is about Outbound traffic from AppService to VNET.
+
+6. How to check logs and debug AppService?
+   You can check logs in AppService by using Kudu Console. Kudu Console is a web-based shell experience for AppService.
+
+   https://<appname>.scm.azurewebsites.net => Old Kudu Console
+   https://<appname>.scm.azurewebsites.net/newui => New Kudu Console
+
+7. How to pass configuration information to AppService?
+   You can pass configuration information to AppService by using Application Settings. Application Settings are key-value pairs that are injected into your app's configuration. Its no recommended to store sensitive information in Application Settings. For sensitive information, you can use Azure Key Vault.
+
+8. AppService can be authenticated using Azure Active Directory, Facebook, Google, Twitter, Microsoft Account, and Azure AD B2C using Authentication.

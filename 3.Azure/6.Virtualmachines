@@ -1,0 +1,33 @@
+1. I am unable to RDP/SSH to my machine. How do you troubleshoot?
+    a. Check the NSG rules for the machine.
+    b. Check the NSG rules for the subnet where the machine is deployed.
+    c. Perform telnet to the machine on the port 22/3306/80 from local and also 
+       from remote machine  in same vNET.
+    d. Enable Serial Console to the machine and check the logs.
+       To enable serial console, we need to enable boot diagnostics settings for the VM.
+    e. Perform redeploy to stop and start the machine in a  different host.
+
+2. We can connect the server without public IP or VPN using Bastion Host from portal itself.
+3. Block Storage -> Standrd HDD, Standard SSD, Premium SSD
+4. My app running inside my VM want to download data from Azure Blob Storage. How do you do that?
+    a. Use SAS Token
+    b. Use Managed Identity - Recommended Solution and Private Endpoint.
+    c. Use Shared Access Policy
+
+
+5.What are the optons to backup VM or how to restore VM?
+  1. Use Recovery Services Vault to backup & restore the VM.
+  2. For temporary backup, we can use Snapshots.
+
+6. What is the diffrences between Availability Set and Availability Zone?
+   What can you get high Availability fro your application in Azure?
+   a. Availability Set => Fault Domain & Update Domain. Used in other regions.
+   b. Availability Zone => Used in Recommended Regions.
+
+
+Virtual machines in the same fault domain share a common power source 
+and physical network switch.
+
+Virtual machines in the same update domain will be restarted together 
+during planned maintenance. 
+Azure never restarts more than one update domain at a time.

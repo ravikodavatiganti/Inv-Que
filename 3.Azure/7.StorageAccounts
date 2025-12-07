@@ -1,0 +1,45 @@
+1. Diffrent Services Availible with Azure Storage Accounts.
+- BLOB Service => Object Storage ==> AWS S3
+- File Shares => AWS FSx & AWs EFS
+- Tables => Similar to AWS DyDB. Azure Table Service is a NoSQL Database.
+            For highly Availible NoSQL, Azure CosmosDB is recomanded.
+- Queues => Messasging Queues. Similar to AWS SQS. Recomanded is Azure ServiceBus.
+
+2. Max size of SA and BLOB
+   Max Size of SA is 5 PiB*  and size of each blob can go up to 200GB => 4.75TB => 190.7 TiB
+
+3. Types of BLOB:
+   - Block Blob for regular file.
+   - Page Blob for OS Disks which can be migrated from onprem.
+   - Append Blob
+
+6. What are the ways you can access storage accounts?
+-  Storage Access Keys -> Provided to trusted entities like VM or Appservice.
+   Keys will be saved in Azure KV which will be accessed using identity(system/user) 
+   assigned to VM or AppService or FuncApp.
+   
+-  Shared Access Signature -> Provided to 3rd parrty & Non trsuted entities or apps.
+   1. Using SAS we can limit which service can be accessed lile blob or file share etc.
+   2. Its time bound.
+   3. It IP Based.
+   4. We can restrict what kind actions the user can perform.
+
+7. Whats Security messsures you need while accessing Storage Account?
+   - Disable all Public Access.
+   - Acces data only using Private Endpoint.
+   - Use SAS Keys for more resricted control.
+   - Disable Public Access to Container at Storage Account Level.
+   - Enable Auditing.
+
+8. We can host static website in storage account and provide custom domains with 
+   Azure CDN upfront. Use WAF and SSL/TLS Certificates with Azure CDN.
+
+9. How to use NFS with Storage Accounts?
+   NFS is availible with Premium Storage account.
+
+10. Types of Storage Accounts based on performance?
+    - Standard
+    - Premium - NFS is availible with Premium.
+
+11. Diff levels of redundancy in Stroage.
+    LRS, ZRS, GR, GZRS, ZRS and GZRS is availible in regions where we have zones.

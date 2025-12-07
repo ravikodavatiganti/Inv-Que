@@ -1,0 +1,15 @@
+Data Collection Rules(DCR) are used to collect Logs/Metrics from Windwos or Linux Servers and send to Log Analytics.
+
+Log Analytics:
+Kusto Languge to query the logs:
+search * | summarize count() by $table
+Perf | summarize count() by Computer == "ip-10-40-1-143"
+
+Azure Monitoring and Alerts can be used to monitor the Azure Services.
+Action Groups are used to notify admins as also execite functionappor or runbooks
+or raise ITSM tickets.
+
+Azure Application Insights:
+Azure Application Insights is an extensible Application Performance Management (APM) service that provides developers with deep insights into their web applications' performance, availability, and usage.
+
+Similar to Dynatrace or AppDynamics

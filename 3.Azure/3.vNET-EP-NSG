@@ -1,0 +1,68 @@
+1. What is your Azure Hierachy?
+2. How many subscriptions you are using?
+   It varies from client to client. Every client will be atleast 2 subs, Dev & Prod
+   Sandbox, Development, UAT, Pre-Prod and Production.
+3. What is you Azure Architecture?
+   We use HUB & SPOKE Architecture.
+
+4. What is a Virtual Network and How can we establish communication between two vNETs?
+   Azure vNET is same as AWS/Google VPC. We use vNET peering for comms between vNETs.
+   1. No IP Address Overlapping.
+   2. VPC Peering dont support Transit to other vNET but support Transit to VPN using Virtual Network Gateway.
+
+5. Min and Max of vNet is /2 to /29.
+
+6. How do you protect your Application Envrionment in Azure?
+   Infrastructure Security:
+   a. Network Security Groups(NSG) Firewall for Subnet & Network Interface(VM) Level.
+      Inbound Access => Internet => Subnet NSG => VM NSG
+      VM => VM NSG => SUBNET NSG => INTERNET
+      Its make things complicated if you use both Subnet level and Instance level NSG.
+
+   b. Azure Network Firewall 
+      Network Rules, Application Rules, DNAT Rules
+      Network Rules => To block tarffic based on TCP/UDP or IP Addresss or Network Address
+      Application Rules => To Block Websites based on Name or Category like Social media.
+
+   c. Use Azure Private Endpoints to access the Azure Services internally.
+
+   Application Security:
+   Web Application Firewall
+
+7. How are you using Certificates & Passwords & SSH Keys?
+   Azure Keyvault is the answer. 
+
+8. What exactly happens when you create Azure Private Endpoint for KV, SA, Azure SQL?
+   It will create the following:
+   a. It will create a network interface with a private IP mapped to the resource like 
+      KV or Azure SQL or Cosmos DB etc etc
+   b. It will also create a Private DNS Zone to resolve the resource endpoint internally 
+      over private IP address.
+   c. Please remember Private EP is chargable.
+   
+9. What are diff types of Managed Identity?
+   - System Assigned => One to One mapping to the resource. Gets deleted if resource    
+                        deleted. Cannot be assigned to other resource.
+   - User Assigned   => Can be assgined to multiple resources and not tied to lifecycle  
+                        of the resource. Good for VMSS.
+
+10. Service Endpoints vs Private Endpoints
+    - SEP are legacy which are there before PEP. There is disadvantages with SEP:
+      1. Its not 100% Private. Thats mean we are cannot disable public access completly.
+      2. It is opened to whole service, means I cannot create SEP to specific KV/SQL. I need to create it for the whole service.
+      3. SEP is no longer recomanded when compared to PEP.
+
+11. Use Bastion hosts instead of allowing traffic direcrtly from internet. Bastion host is deployed on HUB vNET and using vNET peering we can reach to other machine in other vNETs.
+But baston host is chargable and secure as uses can only access the macchine from browser only.
+
+Virtual Machines:
+
+
+Storage Accounts:
+
+
+Azure Entra ID:
+
+
+Azure SQL:
+

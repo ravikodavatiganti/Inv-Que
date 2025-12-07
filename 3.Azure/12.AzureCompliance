@@ -1,0 +1,6 @@
+Azure Policies are used for Compliance
+- Restrict Azure Resource Creation Location.
+- Making Tag Mandatory for all resources.
+- Restricting usage of Premium Disks.
+
+Root Mgmt Group => Sub Mgmt Groups => Subscriptions => ResourceGroup

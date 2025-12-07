@@ -1,0 +1,11 @@
+1. Vertical Autoscaling => Standard_B1s => Standard_B2ms
+   Stop & Start of the machine needed.
+   Database Servers, File Servers
+
+2. Horizontal Autoscaling => Standard_B1s + Standard_B1s + Standard_B1s
+   Adding Machines is called ScaleOut
+   Removing Machine is called ScaleIn
+   If you do ScaleOut and ScaleIn automatically, then its autoscaling .
+   Azure Virtua Machine Scale Sets which is similar to AWS Auto Scaling Groups.
+   Creating identical machines possible by creation Custom Images.
+   Packer is good tool for creating custom images.

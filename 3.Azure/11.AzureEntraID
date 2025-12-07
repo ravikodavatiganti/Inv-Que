@@ -1,0 +1,71 @@
+Azure Active Directory(Azure AD) ==> Azure Entra ID
+
+Diffrent Types Of Azure AD Licenses:
+Microsoft Entra ID Free
+Microsoft Entra ID P1/Premium 1 - $6 Per User
+Microsoft Entra ID P2/Premium 2 - $9 Per User
+
+Additonal Features with Premium License are:
+Conditional Access: Using Conditional Access, you can protect your applications by limiting users' access based on things like groups, device type, location, and role.
+Multifactor authentication (phone and sms)
+
+Licenses | All products => Will show all the licenses of Entra ID.
+
+Self-service password reset, change, unlock with on-premises write-back.
+
+Only Availible with P2:
+Identity Protection
+Privileged Identity Management (PIM)
+Access Reviews
+
+2. HOW DO YOU INTEGRATE YOUR ONPREM WINDOWS ACTIVE DIRECTORY WITH Azure AD/Entra ID?
+   Create custom domain name in Azure AD and valdiate it using DNS meathod.
+   
+   Create a User in Azure AD and provide him with Global Administrator Role.
+   Global Administrator Role Can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.
+
+   Download and install Microsoft Entra Connect on you OnPrem Domain Controller server.
+   Configure Microsoft Entra Connect and provide Global Admin Usernamd and passwor and in next window provide Windwos Ad username and password.
+
+   It will take 15 to 30 min to sync. Default Schedule every 30min.
+   We can also do it manually from the AD Connect console.
+
+  We can create OU and move all the users to it. Open AD Connect console and configure sync only from that OU.
+
+3. How Application Get Authenticated To Azure Cloud? (or) How Application can access Azure Resources.
+   It varies from where the application is accessing Azure Resources.
+   Application running on VM, AppServce, FunctionApp, AKS then we can use:
+   System Identity(SI) (or) User Identity(UI) without any Usernames and Passwords.
+
+   If the appliction running external to Azure, we cannot use SI or UI. In this situation
+   we need to use Azure Service Principal.
+
+   What a Service Principal has:
+   Application (client) ID => 7af9e874-c33a-461a-9f25-f70a0b2acef2
+   Object ID => 3292d3fb-a894-4fb8-a03f-07f2095f1104
+   Directory (tenant) ID => 2b387c91-acd6-4c88-a6aa-c92a96cab8b1
+   Client Secret: oS68Q~nZpHyNtXYFubrGV8N~FFy3z9Bxwf_gccbn
+
+   Default Validity of SP Sectet is 180 Days.
+
+4. It is possible to give SP from one Tenant Access to resources in another teanant.
+   Create SP in the Account 1 and notedwn clientid and tenant ID. While creating SP make you you provide redirect url as https://portal.azure.com.
+Create a URL as shown below.
+https://login.microsoftonline.com/{destination-tenant-id}/adminconsent?client_id={client-id}
+
+DESTINATION-TID='ed180e14-6a53-4a0b-a78e-7413c5a09f56'
+https://login.microsoftonline.com/${DESTINATION-TID}/adminconsent?client_id=5f78d98e-2c7f-4ba3-b170-dd0737ba0c0b
+
+Approve and the window will be redirected to portal.azure.com
+Now the SP will be available in Account 2 and check by giving access to subscription.
+
+
+5. Azure Access control (IAM) vs Microsoft Enta ID Roles
+Azure Access control (IAM) => providing access to Azure resources like VM, RG, Azure SQL.
+Microsoft Enta ID Roles => Managing Microsoft Entra ID Services like 
+- Creating SP
+- Creating B2C and B2B
+
+
+
+

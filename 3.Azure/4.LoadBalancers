@@ -1,0 +1,38 @@
+Regional LB:
+1. Azure Standard Load Balancer(L4) - TCP & UDP - AWS NLB
+   No SSL Termination, No URL/path Based routing.
+   Mostly used for TCP & UDP based apps which are not web related.
+
+2. Application Gateway(AppGw) - Layer 7 LB - Both http and https apps. - AWS ALB
+   1. SSL/TLS Termination
+   2. http to https redirection
+   3. KV Integration for SSL Certs.
+   4. WAF Integration.
+
+Client based errors:
+401 -> Incorrect Password. Not authenticatd.
+403 -> WAF is blocking
+404 -> Incorret Resource
+
+backend:
+503 - Bad Gateway
+504 - Timed Out
+
+
+Listeners to allow traffic on certain ports.
+BE Pools & Rules
+
+Global LB
+1. Azure Traffic Manager => AWS Route53
+   1. Both Azure TM and Route53 are DNS Based LB. No Suport for SSL, Protocol, Port.
+   2. Azure TM also have routing policies similaar to Route53
+      Priority => Failover
+      Performance => latency
+      Weight => Weight
+      Geo    => Geo
+      In Azure TM , we create TM Profiles and we have options to 
+      nested profile under each other.
+
+2. Azure Frontdoot. => AWS Dont have any product similar to Azure FD.
+   Azure FD is similar to Azure AppGw at global level.
+

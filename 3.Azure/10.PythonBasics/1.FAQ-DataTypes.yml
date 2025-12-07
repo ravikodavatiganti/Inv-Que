@@ -1,0 +1,194 @@
+1. What are the different data types in Python?
+A: Python has the following data types:
+   Numbers (int, float, complex)
+   String, '' or "" or """ """
+   List = ["us-east-1a", "us-east-1b", "us-east-1c"]
+   Tuple = ("us-east-1a", "us-east-1b", "us-east-1c")
+   Range = range(10)
+   set = {"us-east-1a", "us-east-1b", "us-east-1c"}
+   Dictionary = {'person1': 'John', 'person2': 'Doe'}
+
+   Use type() function to find the data type of a variable.
+   Eg: type(variable_name)
+
+   We can find dir(variable_name) to find the methods and attributes of a variable.
+
+2. What is the difference between List and Tuple?
+A: At the high level both have index and iterable, but the main difference is that List is mutable while Tuple is immutable. Means list can be appended, extended, removed, or modified while Tuple cannot be modified.
+
+From a size prespective, Tuple is faster than List because tuple consumes less memory than List.
+
+3. How can I find memory utilization of a variable or list or tuple?
+A: import os
+   print(os.getsizeof(variable_name))
+   print(os.getsizeof(list))
+   print(os.getsizeof(tuple))
+
+4. How can find the memory address of a variable?
+A: id(variable_name) or id(list) or id(tuple)
+
+5. What are the tools you can use for Python Practice?
+A: There are multiple tools which can help us to do the python coding, but I use the following:
+- Visual Studio Code
+- Jupyter Notebook when I need to do some data analysis.
+- IPython for interactive python coding for running small code snippets.
+
+
+6. What is the difference between List & Set?
+A: List is an ordered collection of items and can contain duplicate items. 
+   Set is an unordered collection of items and does not contain duplicate items.
+
+7. Can I convert List to Set?
+A: Yes, you can convert List to Set using set() function.
+
+8. How can I append to a list?
+A: list.append('item') => It will add the item at the end of the list.
+   list.insert(index, 'item') => It will add the item at the specified index.
+
+9. How can I remove an item from a list?
+A: list.remove('item') => It will remove the first occurance of the item from the list.
+   list.pop() => It will remove the last item from the list.
+   list.pop(index) => It will remove the item at the specified index.
+
+10. What is a Dictionary in Python?
+A: Dictionary is an unordered collection of items. Each item of a dictionary 
+   has a key/value pair. 
+   Dictionary is mutable and can contain duplicate keys but not duplicate values. It looks similar to JSON object.
+   person = {
+        'name': 'John',
+        'age': 25,
+        'address': 'New York',
+        'email': 'abcd@gmail.com',
+        'hobbies': [
+          'reading', 
+          'music',
+          'movies'
+        ]
+        }
+
+11. How can I print keys and values of a dictionary?
+person.keys()
+person.values()
+for k,v in person.items():
+    print(k,'--->', v)
+person.get('name') (or) person['name']
+
+12. What are the different libraries/modules/packages were you famaliar with?
+A: I am familiar with the following libraries:
+- boto3: AWS SDK for Python
+- json: For working with JSON data. json.dumps() and json.loads() functions.
+- Azure SDK for Python - Not a single library, but multiple libraries for different services.
+- requests: For making HTTP requests
+- flask or fastapi: For building REST APIs
+- faker: For generating fake data
+- uuid: For generating UUIDs
+- loadenv: For loading environment variables from .env file
+- os & sys modules: For interacting with the operating system
+- ipython: For interactive python coding
+
+For Data Analysis:
+- matplotlib: For data visualization
+- pandas: For data manipulation and analysis
+- numpy: For numerical operations
+
+13. What is a Function in Python?
+A: Function is a block of code which only runs when it is called. You can pass data, known as parameters, into a function. A function can return data as a result. Functions also called as first-class objects in Python because they can be assigned to a variable, passed as an argument, and returned from other functions.
+
+eg: def findsquare(x):
+        return x*x
+
+14. What is the difference between print and return in Python?
+A: print() is a function which prints the output to the console and does not return anything. Its used for 
+   debugging and troubleshooting purposes.
+   return is a keyword which returns the value to the caller function.
+
+   def hello1(a,b):
+       print(a+b)
+
+   def hello2(a,b):
+       return a+b
+
+15. Create a function to check string is palindrome or not?
+A: 
+def palindrome(s):
+  if s == s[::-1]:
+      print(f'{s} is a palindrome')
+      return True
+  else:
+      print(f'{s} is not a palindrome')
+      return False
+
+16. Create a function to get all vpc from AWS using boto3 along with python?
+A:
+import boto3
+import json
+client = boto3.client('ec2', region_name='us-east-1')
+all_vpcs = client.describe_vpcs().get('Vpcs')
+for vpc in all_vpcs:
+    print(json.dumps(vpc, indent=2))
+
+json.dumps => converts the python object into a JSON string.
+json.loads => converts the JSON string into a python object.
+
+json.dump() => Takes a python object and writes it to a file.
+json.load() => Takes a JSON file and reads it into a python object.
+
+17. Have u worked on API's using Python?
+A: I had the opportunity to work on REST APIs using Python. I have used Flask and FastAPI frameworks to build REST APIs. I have also used requests library to make HTTP requests to external APIs.
+
+18. What is the difference between List and Dictionary?
+A: List is an ordered collection of items and can contain duplicate items. 
+   Dictionary is an unordered collection of items. Each item of a dictionary has a key/value pair. 
+   Dictionary is mutable and can contain duplicate keys but not duplicate values.
+
+19. How to reverse a list  in multiple ways?
+A: list.reverse() => It will reverse the list in place.
+   list[::-1] => It will return the reversed list but does not modify the original list.
+   reversed(list) => It will return the reversed list but does not modify the original list.
+
+20. How can I create a multile line string in Python?
+A: You can create a multiline string using triple quotes (''' or """). 
+   Eg: 
+   s = '''This is a 
+   multiline string'''
+
+21. How can I take INPUT from the user in Python?
+A: You can use input() function to take input from the user.
+   Eg: name = input('Enter your name: ')
+
+22. How can I convert a string to a list?
+A: X = 'WELCOME TO SRE TRAINING'
+   X.split(' ') => ['WELCOME', 'TO', 'SRE', 'TRAINING'] # Split the string based on space.
+
+23. Convert a list to a string?
+A: X = ['WELCOME', 'TO', 'SRE', 'TRAINING']
+   ' '.join(X) => 'WELCOME TO SRE TRAINING'
+
+24. How to extract info usin requests module?
+A: import requests
+   response = requests.get('https://jsonplaceholder.typicode.com/posts')
+   print(response.status_code)
+   print(response.json())
+     
+25. How to handle exceptions in Python?
+A: try:
+       # code which may raise an exception
+   except Exception as e:
+       print(e)
+   finally:
+       # cleanup code which will always run
+
+26. How to install a package in Python?
+A: pip install package_name (or) pip3 install package_name  # Search in pypi.org
+
+27. Generate Fake user data using Faker?
+A: from faker import Faker
+   fake = Faker()
+   print(fake.name())
+   print(fake.email())
+   print(fake.address())
+   print(fake.profile())
+
+#To generate 100 fake email addresses
+for I in range(100):
+  print(fake.profile()['mail'])
