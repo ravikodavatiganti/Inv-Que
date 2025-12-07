@@ -1,0 +1,369 @@
+1. What are the diffrent CI/CD tools have you worked on?
+A: I am fortune to work on multiple CI/CD tools, which includes
+   - Jenkins
+   - Azure DevOps
+   - GitHub Actions
+   - GitLab CI/CD
+
+2. What are the diffrent types of Pipeline in Jenkins?
+A: There are two types of pipeline in Jenkins
+   - Declarative Pipeline
+   - Scripted Pipeline
+
+3. How can I identify the difference between Declarative and Scripted Pipeline in Jenkins?
+A:
+    - Declarative Pipeline: 
+      pipeline {
+        agent any
+        stages {
+            stage('Build') {
+                steps {
+                    echo 'Building..'
+                }
+            }
+            stage('Test') {
+                steps {
+                    echo 'Testing..'
+                }
+            }
+            stage('Deploy') {
+                steps {
+                    echo 'Deploying....'
+                }
+            }
+        }
+      }
+    - Scripted Pipeline: 
+      node {
+        stage('Build') {
+            echo 'Building..'
+        }
+        stage('Test') {
+            echo 'Testing..'
+        }
+        stage('Deploy') {
+            echo 'Deploying....'
+        }
+      }
+
+4. What is your Jenkins Architecture?
+A: We use Master and Slave architecture in Jenkins. 
+Master is the main server where we configure the jobs and Slave is the worker node where the actual build happens.
+
+We have diff types of slaves:
+- Permanent Slave
+- Dynamic Slave or On-demand Slave
+- Slaves on Kubernetes POD
+
+5. How can I force Jenkins to use a specific node for a job if you have multiple nodes/slaves?
+A: We can use the 'label' parameter in the Jenkins job configuration to force Jenkins to use a specific node for a job if you have multiple nodes/slaves.
+agent {
+    label 'dev'
+}
+
+6. What is the difference between Scripted and Declarative Pipeline in Jenkins?
+A: Declartive Pipeline:
+   - Pipeline Validation
+   - Options to resstart on selected stage.
+   - Good while using when expression.
+   - Options block for retry, timeout, etc.
+
+   Scripted Pipeline:
+   - Scripted Pipeline is a general-purpose language that has more flexibility and is extensible.
+   - It is an older approach to defining the build process in Jenkins.
+   - It is more free-form and allows you to write custom code to define the build process.
+   - It is more suitable for complex use-cases.
+   - It is less structured and can be harder to read and write.
+   - It is less opinionated and provides more flexibility to the user.
+   - If you want to create dependencies between stages, you can use the 'build' step in the Scripted Pipeline.
+
+
+7. How can I select specific stages to run in Jenkins Pipeline?
+A: We can use the 'when' condition to select specific stages to run in Jenkins Pipeline.
+   Example:
+   pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            when {
+                expression { params.RUN_TEST == 'true' }
+            }
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+   }
+
+8. What are the diffrent plugins you have used in Jenkins?
+A: I have used multiple plugins in Jenkins, which includes
+   - Pipeline
+   - Active Directory
+   - Blue Ocean
+   - Role-based Authorization Strategy
+   - Credentials
+   - Scan Multibranch Pipeline
+   - Git
+   - GitHub
+   - Slack
+   - Email
+   - Docker
+   - Kubernetes
+   - Ansible
+   - SonarQube
+   - Artifactory
+   - Maven
+   - Gradle
+   - JUnit
+   - JaCoCo
+   - Checkstyle
+   - FindBugs
+   - PMD
+   - HTML Publisher
+   - SSH
+   - Parameterized Trigger
+   - Copy Artifact
+   - Conditional BuildStep
+
+9. What are dependencies in Jenkins (or) How do you install Jenkins?
+A: Jenkins has dependencies on Java, so we need to install Java first before installing Jenkins.
+   Steps to install Jenkins:
+   - JDK 11 or 17 or later
+   - apt or yum package manager or war file
+
+10. How can I achieve High Availability in Jenkins?
+A: We can achieve High Availability in Jenkins by setting up a Master-Slave architecture with multiple Jenkins Masters and Slaves.
+   - We can use Jenkins Master-Slave architecture with multiple Jenkins Masters and Slaves.
+   - We can have multiple Jenkins Masters running in a cluster with a load balancer in front of them. We can use a shared file system(NFS or EFS) for configuration data.
+
+11. Which folder I need to backup in Jenkins? or How can I backup Jenkins?
+A: We need to backup the Jenkins Home directory to backup Jenkins.
+   - Jenkins Home directory contains all the configuration data, build data, and plugins data.
+   - We can backup the Jenkins Home directory by copying it to a safe location.
+   /var/lib/jenkins
+   We can also use ThinBackup plugin to backup Jenkins.
+
+12. Can I restore a single job in Jenkins?
+A: Yes, we can restore a single job in Jenkins by copying the job directory from the backup to the Jenkins Home directory.
+   - We can copy the job directory from the backup to the Jenkins Home directory.
+   - We can also use the ThinBackup plugin to restore a single job in Jenkins.
+   - var/lib/jenkins/jobs and copy the deleted job folder to this location.
+
+13. What is config reload in Jenkins?
+A: Config Reload is a plugin in Jenkins that allows you to reload the Jenkins configuration without restarting Jenkins. We need jenkins cli to reload the configuration.
+jenkins-cli reload-configuration
+
+14. How can I achieve parallel execution in Jenkins Pipeline? (or) How can I run multiple stages in parallel in Jenkins Pipeline?
+A: We can use the 'parallel' block to run multiple stages in parallel in Jenkins Pipeline.
+https://www.jenkins.io/blog/2018/07/02/whats-new-declarative-piepline-13x-sequential-stages/
+   Example:
+   pipeline {
+    agent any
+    stages {
+    parallel {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+    }
+
+15. How can I trigger a Jenkins job remotely?
+A: We can trigger a Jenkins job remotely using the Jenkins Remote API.
+   - We can use the Jenkins Remote API to trigger a Jenkins job remotely.
+   - We can use the 'curl' command to trigger a Jenkins job remotely.
+   - We can use the 'buildWithParameters' API to pass parameters to the Jenkins job.
+
+16. How can I trigger a Jenkins job using a webhook?
+A: We can trigger a Jenkins job using a webhook by configuring a webhook in the source code repository.
+   - We can configure a webhook in the source code repository to trigger a Jenkins job.
+   - We can use the 'Generic Webhook Trigger' plugin in Jenkins to trigger a Jenkins job using a webhook.
+   - We can use the 'GitHub Webhook' plugin in Jenkins to trigger a Jenkins job using a webhook.
+   http://jenkins.awsb63.xyz:8080/multibranch-webhook-trigger/invoke?token=DevSecOpsB42
+
+17. How can I pass parameters to a Jenkins job?
+A: We can pass parameters to a Jenkins job using the 'parameters' block in the Jenkins job configuration.
+   Example:
+   pipeline {
+    agent any
+    parameters {
+        string(name: 'ENV', defaultValue: 'dev', description: 'Environment')
+        booleanParam(name: 'RUN_TEST', defaultValue: true, description: 'Run Test?')
+    }
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            when {
+                expression { params.RUN_TEST == 'true' }
+            }
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+   }
+
+   We can also use Pramaerized Build Trigger plugin to pass parameters to a Jenkins job.It has Choice, Boolean, String, File, Password, etc.
+
+18. How can I trigger a Jenkins job based on a schedule?
+A: We can trigger a Jenkins job based on a schedule using the 'Build periodically' option in the Jenkins job configuration. Cron expression is used to schedule the job.
+   Example:
+   H 0 * * *  (Every day at midnight)
+   H 0 0 * *  (Every Sunday at midnight)
+   H 0 0 * 1  (Every Sunday at midnight in January)
+
+19. What is Poll SCM in Jenkins?
+A: Poll SCM is a feature in Jenkins that allows you to trigger a Jenkins job based on changes in the source code repository.
+   - We can configure the Poll SCM option in the Jenkins job configuration to trigger a Jenkins job based on changes in the source code repository.
+   - We can specify the polling schedule in the Poll SCM option.
+   - We can use the 'H/5 * * * *' cron expression to poll the source code repository every 5 minutes.
+
+20. How to create dependencies between Jenkins jobs?
+A: We can create dependencies between Jenkins jobs using the 'Build other projects' option in the Jenkins job configuration.
+   - We can configure the 'Build other projects' option in the Jenkins job configuration to trigger another Jenkins job.
+   - We can use the 'Block build when upstream project is building' option to create a dependency between Jenkins jobs.
+   - We can use the 'Build after other projects are built' option to create a dependency between Jenkins jobs.
+
+  21. How can I run the stage even the previous stage fails in Jenkins Pipeline?
+A: We can use the 'unstable' condition in the 'when' block to run the stage even if the previous stage fails in Jenkins Pipeline.
+   Example:
+   pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            when {
+                expression { currentBuild.result == null || currentBuild.result == 'SUCCESS' || currentBuild.result == 'UNSTABLE' }
+            }
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+   }
+
+   Other way:
+   pipeline {
+    agent any
+    stages {
+        stage('1') {
+            steps {
+                sh 'exit 0'
+            }
+        }
+        stage('2') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    sh "exit 1"
+                }
+            }
+        }
+        stage('3') {
+            steps {
+                sh 'exit 0'
+            }
+        }
+    }
+}
+
+22. How to create dependencies between Jenkins jobs?
+A: For creating dependencies scripted pipeline is a better option.
+   We an achve that using declarative as below:
+   
+   
+def flag = false;
+pipeline {
+    stages {
+        stage('1 - Always') {
+            steps {
+                sh './always.sh'
+            }
+        }
+
+        stage('2 - Maybe') {
+            when { condition }
+
+            steps {
+                sh './maybe.sh'
+                script { flag = true }
+            }
+        }
+
+        stage('3 - If Maybe was executed') {
+            when { expression { flag == true } }
+
+            steps {
+                sh './conditional.sh'
+            }
+        }
+    }
+}
+
+23. How can I run the stage even the previous stage fails in Jenkins Pipeline?
+A: We can use the 'unstable' condition in the 'when' block to run the stage even if the previous stage fails in Jenkins Pipeline.
+   Example:
+   pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            when {
+                expression { currentBuild.result == null || currentBuild.result == 'SUCCESS' || currentBuild.result == 'UNSTABLE' }
+            }
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+   }
+
+
+

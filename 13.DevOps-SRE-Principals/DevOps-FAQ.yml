@@ -1,0 +1,124 @@
+1. What the DevOps Core Principals?
+A: 
+Deployment Frequency: How often you deploy code.
+Dev - Daily Deployment
+UAT - Bi-Weekly Deployment
+Prod - Monthly Deployment
+
+Fail Fast & Fail Often: In short, it is better to fail fast, fail often in the development than later when the product is about to be released. Its part of Shift Left Testing Approach.
+
+CI/CD: Continuous Integration and Continuous Deployment.
+
+Automation: Terraform, Ansible, Jenkins, GitLab, etc.
+
+Monitoring: Prometheus, Grafana, ELK Stack, etc.
+
+Observability: Splunk, New Relic, etc.
+
+Continuous Feedback: Slack, Jira, etc.
+
+2. What are DORA Metrics?
+DevOps Research and Assessment (DORA) provides a standard set of DevOps metrics used for evaluating process performance and maturity. These metrics provide information about how quickly DevOps can respond to changes, the average time to deploy code, the frequency of iterations, and insight into failures.
+
+https://www.atlassian.com/devops/frameworks/dora-metrics
+
+1. Deployment frequency
+2. Lead time for changes
+3. Change failure rate
+4. Time to restore service
+
+Deployment frequency:
+Deployment frequency is the average number of daily finished code deployments to any given environment. This is an indicator of DevOps’ overall efficiency, as it measures the speed of the development team and their capabilities and level of automation.
+
+Reducing the amount of work or the size of each deployment can help increase deployment frequency.
+
+Lead time for changes:
+This metric helps businesses quantify code delivery speed to the customer or business. For example, some highly skilled teams may have an average lead time of 2-4 hours for changes, whereas for others, it may be a week.
+
+Reducing the amount of work in the deployment, improving code reviews, and increasing automation can help reduce lead time for changes.
+
+For example, deploying hotfixes in case of a critical bug can help reduce lead time for changes.
+
+Change failure rate:
+This metric measures the percentage of changes that result in a failure in production. It is an indicator of the quality of the code and the efficiency of the development team.
+
+Change failure rate is the percentage of deployments that cause a failure in production. Deployment frequency and lead time for changes are suitable measures of DevOps automation and capabilities, but only if those deployments succeed. The change failure rate is a countermeasure to frequency and speed.
+
+Time to restore service:
+Time to restore service is the average time it takes to restore service after a failure. This metric is crucial for businesses as it measures the efficiency of the development team in resolving issues and restoring service.
+
+3. What is Shift Left Testing/Approach?
+Shift left testing is an approach to software testing and system testing in which testing is performed earlier in the lifecycle (i.e., moved left on the project timeline). It is a DevOps practice that involves moving the testing process to an earlier stage of the software development lifecycle (SDLC).
+
+This means developers are responsible for testing their code before it is sent to the testing team. This approach helps to identify and fix bugs early in the development process, reducing the cost and time required to fix them later.
+
+Shift left testing is a key practice in DevOps, as it helps to improve the quality of the software, reduce the time to market, and increase the efficiency of the development process.
+
+4. What is the difference between CI/CD?
+Continuous Integration (CI) and Continuous Deployment (CD) are two key practices in DevOps that help to automate the software development process and improve the quality of the software.
+
+Continuous Integration (CI):
+Continuous Integration is a practice in which developers integrate their code into a shared repository multiple times a day. Each integration is verified by an automated build and automated tests to detect errors early in the development process.
+
+Countinuous Delivery (CD): 
+Continuous Delivery is a practice in which code changes are automatically built, tested, and prepared for release to production. This helps to reduce the time to market and improve the efficiency of the development process. This is normally the last stage before deployment to production which is tested in the UAT environment.
+
+Countinuous Deployment (CD):
+Continuous Deployment is a practice in which code changes are automatically deployed to production after passing the automated tests in the CI process. This helps to reduce the time to market and improve the efficiency of the development process.
+
+Continuous Improvement:
+Continuous Improvement is a practice in which the development team continuously reviews and improves the development process to increase efficiency and quality. This helps to identify and fix issues early in the development process, reducing the cost and time required to fix them later.
+
+5. Sprint Ceremonies in Agile?
+1. Sprint Planning 
+2. Scrum Call or Daily Standup
+3. Sprint Review or Demo
+4. Sprint Retrospective
+5. Backlog Grooming or Backlog Refinement
+
+Two weeks sprint is the most common sprint duration in Agile.
+Backlogs are created. These are the list of tasks that need to be completed as part of the project. This lsit will be approved by the Product Owner.
+
+From backlog, the team will pick the tasks and start working on them.
+Tasks can be Epics, Stories, Bugs, etc.
+Epic means a big task that can be broken down into smaller tasks span across multiple sprints. Epic will be broken down into Stories.
+
+Story or User Story is a small task that can be completed in a single sprint. Each story contains multiple tasks and also story points. Story points are used to estimate the complexity of the task. Eg. 1 point means 4 hours, that means 2 points means 8 hours/1 day.
+
+6. What is the branching strategy in Git?
+A:
+git flow
+github flow
+gitlab flow
+trunk based development
+
+The branching strategy changes based on the project requirements and team size.
+For exmaple if a application which needs multiple versions needed to be supported, then git flow is the best strategy which contains:
+Main branches:
+1. Master/Main Branch - Production Ready Code
+2. Develop Branch - Integration Branch
+Supporting Branches:
+3. Feature Branch - Branch out from Develop Branch
+4. Release Branch - Branch out from Develop Branch
+5. Hotfix Branch - Branch out from Master Branch
+
+7. From where do you clone Hotfix Branch?
+A: If a bug is identified in the production code, then a hotfix branch is created from the master branch. 
+The hotfix branch contains the fix for the bug and is merged back to the master branch after testing and also to the develop branch.
+
+8. What is a Cumulative hot fix?
+A: Cumulative hotfix is a hotfix that contains multiple bug fixes. This is created when multiple bugs are identified in the production code and need to be fixed together.
+
+9. What is trunk based development?
+A: Trunk-based development is a software development practice where developers work on a single branch (trunk) and commit their changes directly to the trunk. This approach is in contrast to the traditional branching strategy where developers work on feature branches and merge them back to the main branch.
+
+10. What are 7 C's of DevOps?
+A:
+Continuous development
+Continuous integration
+Continuous testing
+Continuous deployment
+Continuous feedback
+Continuous monitoring
+Continuous operations
+

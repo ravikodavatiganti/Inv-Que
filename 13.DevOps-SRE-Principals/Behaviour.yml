@@ -1,0 +1,40 @@
+1. How do your deal with your colleagues who having a different opinion than you?
+A:
+- Listen to them: Listen to their opinion and understand their perspective.
+- Is it good for customer: Evaluate if their opinion is good for the customer.
+- Discuss: Discuss with them and try to find a common ground.
+- Send to Peer Review: If you are not able to find a common ground, send it to peer review.
+- Accept: If the peer review is in favor of their opinion, accept it.
+
+2. You are alone in the shift and you get two P1 incidents at the same time. How do you handle it?
+A:
+- Follow the Incident Management Process: Follow the incident management process.
+- Prioritize: Prioritize the incidents based on the impact. If both incidents have the same impact, prioritize the one which came first.
+- Communicate: Communicate with the stakeholders about the incidents and the plan to resolve them. Keep sending status updates.
+- Inform management: Inform the management that you need additional resources to handle other incidents.
+
+3. How do you handle a situation where the customer is ready to upgrade to a new version?
+A: Explain the features which will be missed if its not upgraded. Explain the benefits of upgrading to the new version. Explain the risks of not upgrading to the new version. Provide a timeline for the upgrade. Provide support during the upgrade process.
+
+Also explain about Return On Investment (ROI) and Total Cost of Ownership (TCO) to the customer by upgrading to the new version.
+
+Show references to the customer where the new version has been successfully implemented and how it has benefited the customers.
+
+4. DevOps/SRE landscape is changing rapidly. How do you keep yourself updated?
+A:
+I am a very proactive person and I always keep myself updated with the latest trends in the DevOps/SRE landscape. I follow various blogs, forums, and social media platforms to stay updated. I also attend webinars, conferences, and workshops to learn about the latest technologies and best practices. 
+
+When every I came across a new technology, I try to implement it in my lab environment and see how it works. I also participate in online communities and contribute to open-source projects to gain practical experience. I believe that continuous learning is the key to success in the DevOps/SRE field.
+
+5. Let me know about your failure in your previous job and how did you handle it?
+A:
+Becuse of my mistake, the production server went down and the application was not accessible to the customers. I immediately informed the management and the team about the issue. I started troubleshooting the issue and found that the issue was due to a misconfiguration in the firewall rules. I quickly fixed the issue and restored the service within 30 minutes. 
+
+6. What did you learn from your failure?
+A:
+I learned that it is important to double-check the changes before deploying them to the production environment. I also learned that it is important to have a rollback plan in case of any issues. I have implemented these learnings in my current job and have not faced any similar issues since then.
+
+7. What is the achievement you are proud of in your proffessional career?
+A:
+I am proud of the project where I implemented a CI/CD pipeline for a complex microservices architecture. I automated the build, test, and deployment process using Jenkins, Docker, and Kubernetes. I also implemented monitoring and alerting using Prometheus and Grafana. The project reduced the deployment time from days to minutes and improved the overall reliability of the system. The project was appreciated by the management and the team.
+

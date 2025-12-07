@@ -1,0 +1,53 @@
+trigger:
+  branches:
+    include:
+      - development
+      - production
+    exclude:
+      - releases/old*
+      - feature/*-working
+  paths:
+    exclude:
+      - ReadMe.md
+pool: 
+    name: LinuxAgentPool
+
+variables:
+- group: MASTER-ACCOUNT
+      
+stages:
+  - stage: deploy_to_dev_aws_account
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/development')
+    variables:
+      - group: DEV
+    jobs:
+      - job: TerraformChecking
+        steps:
+        - template: templates/steps.yml
+      - template: templates/jobs.yml
+        parameters:
+          env: "DEV"
+          aws_access_key: $(aws_access_key)
+          aws_secret_access_key: $(aws_secret_access_key)
+          terraform_destroy: "YES"
+          role: $(assume_role_arn)
+          terraform_workspace_creation: "YES"
+          terraform_workspace: "dev"
+   
+  - stage: deploy_to_prod_aws_account
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/production')
+    variables:
+      - group: PROD
+    jobs:
+      - job: TerraformChecking
+        steps:
+        - template: templates/steps.yml
+      - template: templates/jobs.yml
+        parameters:
+          env: "PROD"
+          aws_access_key: $(aws_access_key)
+          aws_secret_access_key: $(aws_secret_access_key)
+          terraform_destroy: "YES"
+          role: $(assume_role_arn)
+          terraform_workspace_creation: "YES"
+          terraform_workspace: "prod"

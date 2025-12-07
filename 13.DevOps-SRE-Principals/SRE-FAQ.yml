@@ -1,0 +1,77 @@
+1. What is the diffrence between SLA vs SLO vs SLI?
+A:
+- SLA (Service Level Agreement): It is a contract between a service provider and a customer that specifies the level of service expected from the service provider.
+  An SLA (service level agreement) is an agreement between provider and client about measurable metrics like uptime, responsiveness, and responsibilities. 
+  Eg: AWS S3 SLA is 99.99% uptime.
+  For example, Google’s SLA from our example earlier promises the user a Monthly Uptime Percentage of no less least 99.99%.
+
+
+  - SLO (Service Level Objective): It is a target value or range of values for a service level that is measured by an SLI.
+  An SLO, or Service Level Objective, is the promise that a company makes to users regarding a specific metric such as incident response or uptime. SLOs exist within an SLA as individual promises contained within the full user agreement.
+
+The SLO is the specific goal that the service must meet in order to be in compliance with the SLA. According to Google Product Managers Jay Judkowitz and Mark Carter, an SLO should “define the lowest level of reliability that you can get away with for each service.” In Google’s SLA that promises a 99.99% Monthly Uptime Percentage, the SLO is 99.99%.
+
+
+- SLI (Service Level Indicator): It is a measure of the performance of a service that is used to track progress towards an SLO.
+An SLI, or Service Level Indicator, is a key metric used to determine whether or not the SLO is being met. It is the measured value of the metric described within the SLO. So, where Google’s SLO is 99.99%, the SLI is the actual measured value at the time. In order to remain in compliance with the SLA, the SLI’s value must always meet or exceed the value determined by the SLO. A good incident response plan is critical to quickly resolving any moments of downtime when they do happen.
+
+2. What is Error Budget or Error Budget Policy?
+A: Error Budget is the maximum allowed error rate for a service. It is the difference between 100% and the SLO. It is used to determine how much downtime is acceptable for a service. It is calculated as 100% - SLO = Error Budget.
+For 99% SLO, the error budget is 1% - 3.65 days/year.
+For 99.9% SLO, the error budget is 0.1% - 8.76 hours/year.
+For 99.99% SLO, the error budget is 0.01% - 52.56 minutes/year.
+For 99.999% SLO, the error budget is 0.001% - 5.26 minutes/year.
+
+3. What is Toil?
+A: 
+Toil in Site Reliability Engineering (SRE) is the manual, repetitive, and tactical work that's associated with running a production service. Toil can include:
+
+    Handling quota requests
+    Reviewing non-critical monitoring alerts
+    Copying and pasting commands from a playbook
+    Manually running a script
+    On-call response
+    Releases and pushes
+    Manual system configuration changes
+    Spinning up/down test or staging environments
+    Manual response to repeated incidents or events 
+SREs aim to keep toil below 50% of their time so they can focus on more valuable work, like product and service development. To reduce toil, teams can:
+Automate repetitive tasks
+Eliminate manual processes
+Improve monitoring and alerting
+Reduce technical debt
+Improve documentation
+
+4. What are 4 Golden Signals in SRE?
+A: The four golden signals are:
+https://sre.google/sre-book/monitoring-distributed-systems/
+
+Latency:
+The time it takes to service a request. It’s important to distinguish between the latency of successful requests and the latency of failed requests. For example, an HTTP 500 error triggered due to loss of connection to a database or other critical backend might be served very quickly; however, as an HTTP 500 error indicates a failed request, factoring 500s into your overall latency might result in misleading calculations. On the other hand, a slow error is even worse than a fast error! Therefore, it’s important to track error latency, as opposed to just filtering out errors.
+
+
+Traffic: A measure of how much demand is being placed on the system.
+A measure of how much demand is being placed on your system, measured in a high-level system-specific metric. For a web service, this measurement is usually HTTP requests per second, perhaps broken out by the nature of the requests (e.g., static versus dynamic content). For an audio streaming system, this measurement might focus on network I/O rate or concurrent sessions. For a key-value storage system, this measurement might be transactions and retrievals per second.
+
+
+Errors: The rate of requests that fail.
+The rate of requests that fail, either explicitly (e.g., HTTP 500s), implicitly (for example, an HTTP 200 success response, but coupled with the wrong content), or by policy (for example, "If you committed to one-second response times, any request over one second is an error"). Where protocol response codes are insufficient to express all failure conditions, secondary (internal) protocols may be necessary to track partial failure modes. Monitoring these cases can be drastically different: catching HTTP 500s at your load balancer can do a decent job of catching all completely failed requests, while only end-to-end system tests can detect that you’re serving the wrong content.
+
+Saturation:
+As discussed in the previous paragraph, however, most services need to use indirect signals like CPU utilization or network bandwidth that have a known upper bound. Latency increases are often a leading indicator of saturation. Measuring your 99th percentile response time over some small window (e.g., one minute) can give a very early signal of saturation.
+
+5. What is technical debt?
+A: Technical debt is the cost of additional rework caused by choosing an easy solution now instead of using a better approach that would take longer. It is the implied cost of additional rework caused by choosing an easy solution now instead of using a better approach that would take longer. Technical debt can be incurred in many ways, including:
+
+Eg: Deploying AWS Infra manually instead of using IaaC can create Technical Debt.
+    Deploying a feature quickly without proper testing
+    Not writing unit tests
+    Not writing documentation
+    Not following best practices
+
+6. How are you doing Incident Management?
+A: We us PagerDuty for incident management. We have a well-defined incident management process and we have L1 and L2 support teams. If L1 dont respond in 5 minutes, it will be escalated to L2. We have a well-defined escalation matrix and we follow it. We have a postmortem meeting after every incident to discuss what went wrong and how we can prevent it in the future.
+
+7. What is RCA (Root Cause Analysis)?
+A: Root Cause Analysis (RCA) is a method of problem-solving used for identifying the root causes of faults or problems. A factor is considered a root cause if its removal from the problem-fault-sequence prevents the final undesirable event from recurring.
+Its documentation is done in Confluence or Sharepoint.

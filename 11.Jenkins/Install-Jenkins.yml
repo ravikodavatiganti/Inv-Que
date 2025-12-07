@@ -1,0 +1,59 @@
+mkdir -p /var/lib/jenkins
+      	
+Installing Jenkins Version 2.414.3
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+sudo apt-get update
+
+#Below step is only needed if you get an error about the key in the previous step.
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys  <KEYNUMBER>
+
+sudo apt-get update
+sudo apt-cache madison jenkins | grep -i 2.401.2 #Not needed.
+sudo apt-get install jenkins=2.414.3 -y
+
+Usefull Jenkins Plugins
+1. Pipeline: AWS Steps Version 1.43
+2. Docker Version 1.5
+3. SonarQube Scanner Version 2.17.2 and configure it in Jenkins Configure System.
+4. Sonar Quality Gates Version 1.3.1
+5. Blue Ocean 1.27.11
+6. Multibranch Scan Webhook Trigger 1.0.11
+7. Slack Notification 684.v8
+8. Ansible 285.v2f044b_eb_7a_3e
+9. Role-based Authorization Strategy 2.17
+10. Active Directory 2.22
+11. ThinBackup 1.10
+12. S3 publisher 
+How do you make sure the job us runing on specific node?
+agent {
+    label 'dev'
+}
+
+
+How do you provide access to Jenkins?
+1. Role-based Authorization Strategy
+2. Active Directory
+
+How to do you create roles in Jenkins?
+1. Go to Manage Jenkins -> Configure Global Security -> Role-based Authorization Strategy
+Global roles , Project roles, Slave roles, Node roles, Run as roles.
+
+
+What is a Shared Library in Jenkins? or I have a series of steps that I want to reuse in multiple pipelines. How do I do that?
+1. Go to Manage Jenkins -> Configure System -> Global Pipeline Libraries
+2. Add a library with the name and the source code repository.
+
+How do you use the shared library in Jenkins?
+1. Go to the pipeline script and add the following line at the top.
+@Library('my-shared-library') _
+
+Shared Library is a Groovy code that can be used in multiple pipelines. It is a way to reuse the code in multiple pipelines.
+
+How to use multiple shared libraries in Jenkins?
+@Library(['my-shared-library', 'my-shared-library2']) _

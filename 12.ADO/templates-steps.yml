@@ -1,0 +1,5 @@
+steps:
+- script: terraform version
+- bash: |
+    packer version
+    docker version

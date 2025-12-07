@@ -1,0 +1,112 @@
+# File: templates/jobs.yml
+parameters:
+  env: ''
+  aws_access_key: ''
+  aws_secret_access_key: ''
+  terraform_destroy: ''
+  terraform_workspace_creation: ''
+  terraform_workspace: ''
+  role: ''
+
+jobs:
+- job: terraform_workspace_creation
+  condition: ${{ eq(parameters.terraform_workspace_creation, 'YES') }}
+  dependsOn: TerraformChecking
+  pool:
+   name: LinuxAgentPool
+  steps:
+  - bash: |
+     export AWS_ACCESS_KEY_ID=${{ parameters.aws_access_key }}
+     export AWS_SECRET_ACCESS_KEY=${{ parameters.aws_secret_access_key }}
+     export TF_VAR_environment=${{ parameters.env }}
+     export TF_VAR_assume_role_arn=${{ parameters.role }}
+     echo ${{ parameters.env }}
+     echo ${{ parameters.role }}
+     echo ${{ parameters.aws_access_key }}
+     echo ${{ parameters.aws_secret_access_key }}
+     #env
+     terraform init
+     terraform workspace new dev
+     terraform workspace new prod
+     terraform workspace list
+    displayName: 'Terraform_WorkSpace_Creation'
+
+- job: terraform_init_validate
+  condition: ${{ eq(parameters.terraform_destroy, 'NO') }}
+  dependsOn: terraform_workspace_creation
+  pool:
+   name: LinuxAgentPool
+  steps:
+  - bash: |
+     export AWS_ACCESS_KEY_ID=${{ parameters.aws_access_key }}
+     export AWS_SECRET_ACCESS_KEY=${{ parameters.aws_secret_access_key }}
+     export TF_VAR_environment=${{ parameters.env }}
+     export TF_VAR_assume_role_arn=${{ parameters.role }}
+     echo ${{ parameters.env }}
+     echo ${{ parameters.role }}
+     echo ${{ parameters.aws_access_key }}
+     echo ${{ parameters.aws_secret_access_key }}
+     echo ${{ parameters.terraform_workspace }}
+     #env
+     terraform init && terraform workspace select ${{ parameters.terraform_workspace }} && terraform validate
+    displayName: 'Terraform_Init_Validate'
+
+- job: terraform_init_plan
+  condition: ${{ eq(parameters.terraform_destroy, 'NO') }}
+  dependsOn: terraform_init_validate
+  pool:
+   name: LinuxAgentPool
+  steps:
+  - bash: |
+     export AWS_ACCESS_KEY_ID=${{ parameters.aws_access_key }}
+     export AWS_SECRET_ACCESS_KEY=${{ parameters.aws_secret_access_key }}
+     export TF_VAR_environment=${{ parameters.env }}
+     export TF_VAR_assume_role_arn=${{ parameters.role }}
+     echo ${{ parameters.env }}
+     echo ${{ parameters.role }}
+     echo ${{ parameters.aws_access_key }}
+     echo ${{ parameters.aws_secret_access_key }}
+     echo ${{ parameters.terraform_workspace }}
+     #env
+     terraform init && terraform workspace select ${{ parameters.terraform_workspace }} && terraform plan
+    displayName: 'Terraform_Init_Plan'
+
+- job: terraform_apply
+  condition: ${{ eq(parameters.terraform_destroy, 'NO') }}
+  dependsOn: terraform_init_plan
+  pool:
+   name: LinuxAgentPool
+  steps:
+  - bash: |
+     export AWS_ACCESS_KEY_ID=${{ parameters.aws_access_key }}
+     export AWS_SECRET_ACCESS_KEY=${{ parameters.aws_secret_access_key }}
+     export TF_VAR_environment=${{ parameters.env }}
+     export TF_VAR_assume_role_arn=${{ parameters.role }}
+     echo ${{ parameters.env }}
+     echo ${{ parameters.role }}
+     echo ${{ parameters.aws_access_key }}
+     echo ${{ parameters.aws_secret_access_key }}
+     echo ${{ parameters.terraform_workspace }}
+     #env
+     terraform init && terraform workspace select ${{ parameters.terraform_workspace }} && terraform apply --auto-approve
+    displayName: 'Terraform_Apply'
+
+- job: terraform_destroy
+  condition: ${{ eq(parameters.terraform_destroy, 'YES') }}
+  dependsOn: terraform_apply
+  pool:
+   name: LinuxAgentPool
+  steps:
+  - bash: |
+     export AWS_ACCESS_KEY_ID=${{ parameters.aws_access_key }}
+     export AWS_SECRET_ACCESS_KEY=${{ parameters.aws_secret_access_key }}
+     export TF_VAR_environment=${{ parameters.env }}
+     export TF_VAR_assume_role_arn=${{ parameters.role }}
+     echo ${{ parameters.env }}
+     echo ${{ parameters.role }}
+     echo ${{ parameters.aws_access_key }}
+     echo ${{ parameters.aws_secret_access_key }}
+     echo ${{ parameters.terraform_workspace }}
+     #env
+     terraform init && terraform workspace select ${{ parameters.terraform_workspace }} && terraform destroy --auto-approve
+    displayName: 'Terraform_Destroy'
